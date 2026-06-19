@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESv10 ランディングページ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --font-display: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'YuGothic', 'Meiryo', sans-serif;
+      --font-body: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'YuGothic', 'Meiryo', sans-serif;
+      --font-latin: 'Poppins', 'Noto Sans', sans-serif;
+    }
+    body {
+      font-family: var(--font-body);
+      font-weight: 500;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-display {
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: 0.018em !important;
+      text-wrap: balance;
+    }
+    .copy-pretty {
+      text-wrap: pretty;
+    }
+    .eng,
+    div[class*="tracking-"],
+    span[class*="tracking-"] {
+      font-family: var(--font-latin), var(--font-body);
+    }
+    .mobile-only {
+      display: none;
+    }
+    .product-lineup-track {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .product-card {
+      min-width: 0;
+      --product-scale: 1;
+      --product-hover-scale: 1.025;
+      --product-zoom-from: 0.985;
+      --product-position: center;
+      --product-origin: center;
+    }
+    .product-image-frame {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #F9F7F1;
+    }
+    .product-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: var(--product-position);
+      display: block;
+      transform: scale(var(--product-scale));
+      transform-origin: var(--product-origin);
+      backface-visibility: hidden;
+      transition: transform 980ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .product-card:hover .product-image-frame img {
+      transform: scale(var(--product-hover-scale));
+    }
+    @keyframes productActiveZoom {
+      from {
+        transform: scale(var(--product-zoom-from));
+      }
+      to {
+        transform: scale(var(--product-scale));
+      }
+    }
+    .product-card.is-active .product-image-frame img {
+      animation: productActiveZoom 1280ms cubic-bezier(0.2, 0.72, 0.12, 1) both;
+    }
+    .product-carousel-frame {
+      position: relative;
+    }
+    .product-carousel-arrow,
+    .product-carousel-dots {
+      display: none;
+    }
+    .home-care-video-feature {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .home-care-video-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #EFE5CC;
+      border: 1px solid rgba(139, 111, 63, 0.16);
+      box-shadow: 0 18px 40px rgba(61, 46, 31, 0.12);
+      aspect-ratio: 9 / 16;
+      min-height: 360px;
+    }
+    .home-care-video-card video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .home-care-video-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(42,31,21,0.08) 0%,
+        rgba(42,31,21,0) 45%,
+        rgba(42,31,21,0.42) 100%
+      );
+    }
+    .home-care-video-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      color: #F5EDD8;
+      background: rgba(42, 31, 21, 0.58);
+      border: 1px solid rgba(245, 237, 216, 0.25);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px) saturate(1.25);
+      -webkit-backdrop-filter: blur(8px) saturate(1.25);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 10px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+    .home-care-video-copy {
+      border-radius: 18px;
+      border: 1px solid rgba(139, 111, 63, 0.14);
+      background: linear-gradient(135deg, rgba(248,241,223,0.96), rgba(239,229,204,0.88));
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 360px;
+    }
+    .home-care-video-points {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .home-care-video-point {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #5C4A3A;
+      font-size: 12px;
+      line-height: 1.55;
+      font-weight: 600;
+    }
+    .home-care-video-point::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #B76E79;
+      box-shadow: 0 0 0 5px rgba(183, 110, 121, 0.1);
+    }
+    .tech-cinematic-section {
+      position: relative;
+      width: 100vw;
+      max-width: 100vw;
+      min-height: 680dvh;
+      margin-left: calc(50% - 50vw);
+      --tech-progress: 0;
+      --tech-local-progress: 0;
+      --tech-copy-opacity: 1;
+      --tech-copy-y: 0px;
+      color: #2A1F15;
+      background: #1F1712;
+      isolation: isolate;
+    }
+    .tech-cinematic-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(180deg, #1F1712, #3D2E1F 46%, #1F1712);
+    }
+    .tech-cinematic-sticky {
+      position: sticky;
+      top: 0;
+      min-height: 100dvh;
+      overflow: clip;
+      background: #1F1712;
+    }
+    .tech-cinematic-layout {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      margin: 0;
+      padding: 0;
+    }
+    .tech-cinematic-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      border-radius: 0;
+      background: #1F1712;
+      transform: scale(1.04);
+      transform-origin: center center;
+      will-change: transform;
+    }
+    .tech-cinematic-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(31, 23, 18, 0.62) 0%, rgba(31, 23, 18, 0.06) 24%, rgba(31, 23, 18, 0.06) 76%, rgba(31, 23, 18, 0.62) 100%),
+        linear-gradient(180deg, rgba(31, 23, 18, 0.56) 0%, rgba(31, 23, 18, 0.02) 26%, rgba(31, 23, 18, 0.02) 68%, rgba(31, 23, 18, 0.64) 100%);
+    }
+    .tech-cinematic-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #1F1712;
+    }
+    .tech-cinematic-copy-stack {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      width: 100%;
+      min-height: 0;
+      pointer-events: none;
+    }
+    .tech-cinematic-copy {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+      pointer-events: none;
+      transition:
+        opacity 90ms linear,
+        transform 90ms linear;
+      will-change: opacity, transform;
+    }
+    .tech-cinematic-copy.is-active {
+      opacity: var(--tech-copy-opacity);
+      transform: translate3d(0, var(--tech-copy-y), 0);
+    }
+    .tech-cinematic-copy-inner {
+      position: absolute;
+      width: min(40vw, 540px);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .tech-cinematic-copy-inner::before {
+      content: "";
+      position: absolute;
+      inset: -24px -28px;
+      z-index: -1;
+      border-radius: 34px;
+      background: radial-gradient(ellipse at center, rgba(31, 23, 18, 0.62), rgba(31, 23, 18, 0.28) 48%, rgba(31, 23, 18, 0) 78%);
+      filter: blur(14px);
+      opacity: 0.78;
+    }
+    .tech-cinematic-copy:nth-child(1) .tech-cinematic-copy-inner {
+      left: clamp(34px, 8vw, 120px);
+      top: clamp(86px, 16vh, 160px);
+    }
+    .tech-cinematic-copy:nth-child(2) .tech-cinematic-copy-inner {
+      right: clamp(34px, 8vw, 122px);
+      top: clamp(92px, 18vh, 178px);
+    }
+    .tech-cinematic-copy:nth-child(3) .tech-cinematic-copy-inner {
+      left: clamp(34px, 9vw, 136px);
+      top: clamp(96px, 18vh, 176px);
+    }
+    .tech-cinematic-copy:nth-child(4) .tech-cinematic-copy-inner {
+      right: clamp(34px, 8vw, 124px);
+      bottom: clamp(86px, 15vh, 150px);
+    }
+    .tech-cinematic-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+      color: #B76E79;
+      font-size: 10px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+    }
+    .tech-cinematic-kicker::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: currentColor;
+      box-shadow: 0 0 0 7px rgba(215, 178, 105, 0.12);
+    }
+    .tech-cinematic-title {
+      color: #FFF8E8;
+      font-size: clamp(30px, 3.6vw, 46px);
+      line-height: 1.08;
+      letter-spacing: 0;
+      font-weight: 700;
+      margin-bottom: 16px;
+      word-break: keep-all;
+      overflow-wrap: normal;
+      text-shadow: 0 2px 26px rgba(18, 12, 8, 0.82);
+    }
+    .tech-cinematic-body {
+      color: rgba(248, 241, 223, 0.86);
+      font-size: 14px;
+      line-height: 1.72;
+      font-weight: 500;
+      text-shadow: 0 2px 22px rgba(18, 12, 8, 0.76);
+    }
+    .tech-scroll-cue {
+      position: absolute;
+      right: clamp(18px, 3vw, 42px);
+      z-index: 4;
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      bottom: clamp(28px, 5vw, 58px);
+      color: rgba(248, 241, 223, 0.78);
+      text-shadow: 0 2px 16px rgba(18, 12, 8, 0.68);
+      pointer-events: none;
+    }
+    .tech-scroll-cue span {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-size: 10px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+    }
+    .tech-scroll-cue i {
+      position: relative;
+      display: block;
+      width: 1px;
+      height: 42px;
+      overflow: hidden;
+      background: rgba(248, 241, 223, 0.24);
+    }
+    .tech-scroll-cue i::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1px;
+      height: 18px;
+      background: #F8F1DF;
+      animation: techScrollCue 1.65s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    .tech-scroll-cue::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-right: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+      transform: rotate(45deg);
+      opacity: 0.9;
+    }
+    @keyframes techScrollCue {
+      0% {
+        opacity: 0;
+        transform: translateY(-18px);
+      }
+      34% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(42px);
+      }
+    }
+    .tech-scroll-badge {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      z-index: 2;
+      color: #F8F1DF;
+      background: rgba(42, 31, 21, 0.18);
+      border: 1px solid rgba(248, 241, 223, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
+      backdrop-filter: blur(12px) saturate(1.25);
+      -webkit-backdrop-filter: blur(12px) saturate(1.25);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 10px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+    .before-after-carousel-frame {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .before-after-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 0 10px;
+    }
+    .before-after-track::-webkit-scrollbar {
+      display: none;
+    }
+    .before-after-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #F8F1DF;
+      border: 1px solid rgba(139, 111, 63, 0.16);
+      box-shadow: 0 18px 38px rgba(61, 46, 31, 0.1);
+    }
+    .before-after-image-wrap {
+      position: relative;
+      background: #EFE5CC;
+    }
+    .before-after-image-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .before-after-case-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px 16px;
+    }
+    .before-after-arrow {
+      position: absolute;
+      top: 50%;
+      z-index: 3;
+      display: flex;
+      width: 40px;
+      height: 40px;
+      min-height: 40px !important;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      color: #F5EDD8;
+      background: rgba(42, 31, 21, 0.58);
+      border: 1px solid rgba(245, 237, 216, 0.3);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.2),
+        0 10px 22px rgba(42,31,21,0.18);
+      backdrop-filter: blur(9px) saturate(1.25);
+      -webkit-backdrop-filter: blur(9px) saturate(1.25);
+      transform: translateY(-50%);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .before-after-arrow:active {
+      transform: translateY(-50%) scale(0.96);
+    }
+    .before-after-arrow:disabled {
+      opacity: 0.28;
+    }
+    .before-after-arrow-left {
+      left: 12px;
+    }
+    .before-after-arrow-right {
+      right: 12px;
+    }
+    .before-after-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .before-after-dot {
+      width: 6px;
+      height: 6px;
+      min-height: 6px !important;
+      padding: 0 !important;
+      border-radius: 999px;
+      background: rgba(184, 152, 90, 0.34);
+      transition: width 220ms ease, background 220ms ease;
+    }
+    .before-after-dot.is-active {
+      width: 22px;
+      background: #B76E79;
+    }
+    .hero-overlay {
+      background: linear-gradient(
+        to bottom,
+        rgba(26,18,20,0) 45%,
+        rgba(26,18,20,0.45) 68%,
+        rgba(26,18,20,0.9) 88%,
+        rgba(26,18,20,1) 100%
+      );
+    }
+    .hero-glass-button {
+      background: linear-gradient(135deg, #D69AA2 0%, #B76E79 45%, #8F4F5A 100%);
+      border: none;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    @keyframes heroTextIn {
+      from { opacity: 0; transform: translateY(14px); filter: blur(3px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    @keyframes heroButtonIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .hero-title-line {
+      display: block;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(110, 85, 45, 0.25) 0%,
+        transparent 30%,
+        transparent 70%,
+        rgba(90, 70, 35, 0.3) 100%
+      );
+      z-index: -3;
+      pointer-events: none;
+    }
+    @media (max-width: 640px) {
+      .max-w-\[640px\] {
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      body > div[class*="py-10"] {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        padding-top: 0 !important;
+      }
+      .desktop-copy {
+        display: none !important;
+      }
+      .mobile-only {
+        display: block !important;
+        text-wrap: balance;
+      }
+      body {
+        line-break: strict;
+      }
+      .hero-overlay {
+        background: linear-gradient(
+          to bottom,
+          rgba(26,18,20,0) 52%,
+          rgba(26,18,20,0.16) 72%,
+          rgba(26,18,20,0.58) 100%
+        ) !important;
+      }
+      .hero-content {
+        padding-top: 34px !important;
+        padding-bottom: 32px !important;
+      }
+      .hero-spacer {
+        flex: 0 0 64% !important;
+      }
+      .hero-title.text-\[44px\] {
+        width: calc(100vw - 40px) !important;
+        max-width: 360px !important;
+        font-size: 17px !important;
+        line-height: 1.35 !important;
+        letter-spacing: 0.01em !important;
+        white-space: nowrap !important;
+        text-shadow: 0 2px 18px rgba(0,0,0,0.32);
+      }
+      .hero-title br {
+        display: none !important;
+      }
+      .hero-title-mobile {
+        opacity: 0;
+        animation: heroTextIn 820ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      .hero-glass-button {
+        background:
+          linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.025)),
+          linear-gradient(180deg, rgba(255,255,255,0.075), rgba(255,255,255,0.006)) !important;
+        border: 1px solid rgba(255,255,255,0.24) !important;
+        box-shadow:
+          inset 0 1px 0 rgba(255,255,255,0.42),
+          inset 0 -1px 0 rgba(255,255,255,0.035),
+          0 7px 18px rgba(0,0,0,0.14) !important;
+        backdrop-filter: blur(6px) saturate(1.75) !important;
+        -webkit-backdrop-filter: blur(6px) saturate(1.75) !important;
+        width: auto;
+        min-width: 252px;
+        justify-content: center;
+        gap: 9px !important;
+        margin-top: 18px !important;
+        padding: 10px 22px !important;
+        font-size: 15px !important;
+        white-space: nowrap !important;
+        opacity: 0;
+        animation: heroButtonIn 720ms cubic-bezier(0.16, 1, 0.3, 1) 260ms forwards;
+      }
+      .hero-glass-button span {
+        white-space: nowrap !important;
+      }
+      .text-\[58px\] { font-size: 38px !important; line-height: 1.05 !important; }
+      .text-\[46px\] { font-size: 28px !important; line-height: 1.3 !important; }
+      .text-\[52px\] { font-size: 34px !important; line-height: 1.05 !important; }
+      .text-\[44px\] { font-size: 32px !important; line-height: 1.28 !important; }
+      .text-\[42px\] { font-size: 28px !important; line-height: 1.3 !important; }
+      .text-\[38px\] { font-size: 26px !important; line-height: 1.32 !important; }
+      .text-\[36px\] { font-size: 25px !important; line-height: 1.32 !important; }
+      .text-\[34px\] { font-size: 25px !important; line-height: 1.32 !important; }
+      .text-\[32px\] { font-size: 24px !important; }
+      .text-\[18px\] { font-size: 16px !important; line-height: 1.6 !important; }
+      .text-\[17px\] { font-size: 15px !important; line-height: 1.55 !important; }
+      .px-\[78px\] { padding-left: 24px !important; padding-right: 24px !important; }
+      .px-\[76px\] { padding-left: 24px !important; padding-right: 24px !important; }
+      .px-\[42px\] { padding-left: 16px !important; padding-right: 16px !important; }
+      .px-14 { padding-left: 20px !important; padding-right: 20px !important; }
+      .px-10 { padding-left: 20px !important; padding-right: 20px !important; }
+      .px-9 { padding-left: 20px !important; padding-right: 20px !important; }
+      .px-8 { padding-left: 20px !important; padding-right: 20px !important; }
+      .px-6 { padding-left: 16px !important; padding-right: 16px !important; }
+      [class*="grid-cols-2"] {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+      }
+      .pain-point-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+      .pain-point-card {
+        min-height: 112px;
+        padding: 15px 14px !important;
+        border-radius: 14px !important;
+        justify-content: space-between;
+      }
+      .pain-point-index {
+        font-size: 23px !important;
+        line-height: 1 !important;
+      }
+      .pain-point-card .mobile-only {
+        font-size: 15px !important;
+        line-height: 1.45 !important;
+        font-weight: 600 !important;
+      }
+      .step-process-media {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+      }
+      .step-process-card {
+        padding: 7px !important;
+        border-radius: 18px !important;
+      }
+      .step-process-card video {
+        border-radius: 13px !important;
+      }
+      .testimonial-card-mobile {
+        padding: 26px 22px !important;
+      }
+      .testimonial-quote-mobile {
+        font-size: 17px !important;
+        line-height: 1.58 !important;
+        letter-spacing: 0 !important;
+        text-wrap: balance;
+      }
+      .final-highlights-grid {
+        position: relative !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-auto-rows: 1fr !important;
+        border-top: 1px solid rgba(184, 152, 90, 0.28) !important;
+        border-bottom: 1px solid rgba(184, 152, 90, 0.28) !important;
+        border-left: 0 !important;
+        border-right: 0 !important;
+      }
+      .final-highlights-grid::before,
+      .final-highlights-grid::after {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        background: rgba(184, 152, 90, 0.24);
+      }
+      .final-highlights-grid::before {
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 1px;
+        transform: translateX(-0.5px);
+      }
+      .final-highlights-grid::after {
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: 1px;
+        transform: translateY(-0.5px);
+      }
+      .final-highlight-item {
+        border: 0 !important;
+        min-height: 96px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .home-care-video-feature {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+      .home-care-video-card {
+        width: min(76vw, 292px);
+        min-height: 0;
+        margin: 0 auto;
+        border-radius: 20px;
+      }
+      .home-care-video-copy {
+        min-height: 0;
+        padding: 18px;
+        border-radius: 16px;
+      }
+      .home-care-video-points {
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .home-care-video-point {
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .tech-cinematic-section {
+        min-height: 680dvh;
+      }
+      .tech-cinematic-sticky {
+        min-height: 100dvh;
+      }
+      .tech-cinematic-layout {
+        position: relative;
+        width: 100%;
+        min-height: 100dvh;
+        padding: 0;
+        display: block;
+      }
+      .tech-cinematic-media {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        border-radius: 0;
+        transform: scale(1.04);
+      }
+      .tech-cinematic-copy-stack {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        min-height: 0;
+      }
+      .tech-cinematic-copy {
+        inset: 0;
+      }
+      .tech-cinematic-copy-inner {
+        width: min(82vw, 330px);
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+      .tech-cinematic-copy-inner::before {
+        inset: -18px -20px;
+        opacity: 0.84;
+        filter: blur(11px);
+      }
+      .tech-cinematic-copy:nth-child(1) .tech-cinematic-copy-inner {
+        left: 24px;
+        top: 12dvh;
+      }
+      .tech-cinematic-copy:nth-child(2) .tech-cinematic-copy-inner {
+        right: 24px;
+        top: 18dvh;
+      }
+      .tech-cinematic-copy:nth-child(3) .tech-cinematic-copy-inner {
+        left: 24px;
+        top: 11dvh;
+      }
+      .tech-cinematic-copy:nth-child(4) .tech-cinematic-copy-inner {
+        right: 24px;
+        bottom: 16dvh;
+      }
+      .tech-cinematic-kicker {
+        margin-bottom: 10px;
+        color: #B76E79;
+        font-size: 9px;
+        letter-spacing: 0.22em;
+      }
+      .tech-cinematic-title {
+        color: #FFF8E8;
+        font-size: 25px;
+        line-height: 1.12;
+        margin-bottom: 9px;
+      }
+      .tech-cinematic-body {
+        color: rgba(248, 241, 223, 0.86);
+        font-size: 12px;
+        line-height: 1.62;
+      }
+      .tech-scroll-cue {
+        right: 17px;
+        bottom: 26px;
+        gap: 8px;
+      }
+      .tech-scroll-cue span {
+        font-size: 9px;
+        letter-spacing: 0.18em;
+      }
+      .tech-scroll-cue i {
+        height: 34px;
+      }
+      .product-lineup-shell {
+        overflow: hidden;
+      }
+      .product-lineup-track {
+        display: flex !important;
+        gap: 14px !important;
+        overflow-x: auto;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 0 0 8px;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0;
+        -webkit-overflow-scrolling: touch;
+      }
+      .product-lineup-track::-webkit-scrollbar {
+        display: none;
+      }
+      .product-card {
+        flex: 0 0 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      .product-image-frame {
+        aspect-ratio: 4 / 5;
+      }
+      .product-carousel-arrow {
+        display: flex;
+        position: absolute;
+        top: 38%;
+        width: 38px;
+        height: 38px;
+        min-height: 38px !important;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: rgba(42, 31, 21, 0.58);
+        color: #F5EDD8;
+        border: 1px solid rgba(245, 237, 216, 0.28);
+        box-shadow:
+          inset 0 1px 0 rgba(255,255,255,0.2),
+          0 8px 20px rgba(42,31,21,0.18);
+        backdrop-filter: blur(8px) saturate(1.3);
+        -webkit-backdrop-filter: blur(8px) saturate(1.3);
+        transform: translateY(-50%);
+        z-index: 3;
+        transition: opacity 180ms ease, transform 180ms ease;
+      }
+      .product-carousel-arrow:active {
+        transform: translateY(-50%) scale(0.96);
+      }
+      .product-carousel-arrow:disabled {
+        opacity: 0.26;
+      }
+      .product-carousel-arrow-left {
+        left: 10px;
+      }
+      .product-carousel-arrow-right {
+        right: 10px;
+      }
+      .product-carousel-dots {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 7px;
+        margin-top: 12px;
+      }
+      .product-carousel-dot {
+        width: 6px;
+        height: 6px;
+        min-height: 6px !important;
+        padding: 0 !important;
+        border-radius: 999px;
+        background: rgba(184, 152, 90, 0.34);
+        transition: width 220ms ease, background 220ms ease, opacity 220ms ease;
+      }
+      .product-carousel-dot.is-active {
+        width: 22px;
+        background: #B76E79;
+      }
+      .intro-closing {
+        padding-bottom: 44px !important;
+      }
+      [class*="grid-cols-3"] {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+      }
+      .h-\[370px\] { height: 240px !important; }
+      [style*="aspectRatio"] { aspect-ratio: 3 / 4 !important; }
+      button, a[class*="rounded"], a[class*="bg-"] { min-height: 48px !important; }
+      .salon-metrics-row { flex-direction: column !important; gap: 16px !important; }
+      footer { padding-left: 20px !important; padding-right: 20px !important; }
+      .gap-5 { gap: 12px !important; }
+    }
+    /* Animated background */
+    @keyframes bgflow {
+      0%   { background-position:   0% 30%, 100% 70%,  50%   0%; }
+      50%  { background-position: 100% 70%,   0% 30%,  50% 100%; }
+      100% { background-position:   0% 30%, 100% 70%,  50%   0%; }
+    }
+    .animated-bg {
+      position: fixed; inset: 0; z-index: -10;
+      background:
+        radial-gradient(ellipse 55% 45% at 20% 30%, rgba(255, 250, 245, 0.82), transparent 62%),
+        radial-gradient(ellipse 55% 60% at 80% 70%, rgba(230, 170, 184, 0.6), transparent 65%),
+        radial-gradient(ellipse 70% 40% at 50% 100%, rgba(255, 252, 248, 0.65), transparent 70%),
+        linear-gradient(180deg, #D4B884 0%, #A6864E 100%);
+      background-size: 220% 220%, 220% 220%, 220% 220%, 100% 100%;
+      background-repeat: no-repeat;
+      animation: bgflow 16s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animated-bg { animation: none; }
+      .product-card.is-active .product-image-frame img { animation: none; }
+    }
+
+    /* Scroll reveal */
+    h2, [data-reveal], [data-reveal-stagger] > * {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 700ms cubic-bezier(0.22, 0.61, 0.36, 1),
+                  transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    h2.is-visible, [data-reveal].is-visible, [data-reveal-stagger] > .is-visible {
+      opacity: 1;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      h2, [data-reveal], [data-reveal-stagger] > * {
+        opacity: 1; transform: none; transition: none;
+      }
+    }
+  </style>
+  <meta name="ext-resource-dependency" content="assets/hero-esv10.mp4" data-resource-id="heroVideo" />
+  <meta name="ext-resource-dependency" content="assets/section3-esv10.mp4" data-resource-id="section3Video" />
+  <meta name="ext-resource-dependency" content="assets/section3-techvideo.mp4" data-resource-id="techVideo" />
+  <meta name="ext-resource-dependency" content="assets/section3-techvideo-scroll.mp4" data-resource-id="techScrollVideo" />
+  <meta name="ext-resource-dependency" content="assets/section2-steps123.mp4" data-resource-id="section2Video" />
+  <meta name="ext-resource-dependency" content="assets/section5-esv10.mp4" data-resource-id="section5Video" />
+  <template id="__bundler_thumbnail" data-bg-color="#1A1214">
+    <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#B8985A"/>
+          <stop offset="1" stop-color="#B76E79"/>
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="800" fill="#1A1214"/>
+      <rect x="360" y="120" width="480" height="560" rx="24" fill="#F5EDD8"/>
+      <rect x="400" y="180" width="400" height="260" rx="12" fill="url(#bg)"/>
+      <rect x="400" y="480" width="260" height="18" rx="4" fill="#2A1F15"/>
+      <rect x="400" y="518" width="320" height="18" rx="4" fill="#2A1F15"/>
+      <rect x="400" y="570" width="180" height="38" rx="19" fill="#B76E79"/>
+    </svg>
+  </template>
+</head>
+<body>
+  <div class="animated-bg"></div>
+  <div id="root"></div>
+
+  <script>
+    window.__resources = Array.from(
+      document.querySelectorAll('meta[name="ext-resource-dependency"]')
+    ).reduce((acc, m) => {
+      const id = m.getAttribute('data-resource-id');
+      const path = m.getAttribute('content');
+      if (id && path) acc[id] = path;
+      return acc;
+    }, {});
+  </script>
+
+  <script type="text/babel" data-presets="react">
+
+const { useEffect, useRef, useState } = React;
+const HOME_URL = "#top";
+const LINE_APP_URL = "line://ti/p/@466zvpsn";
+const CONTACT_URL = "https://line.me/R/ti/p/@466zvpsn";
+const INSTAGRAM_URL = "https://www.instagram.com/esv10_jp_esnah/";
+const openLineContact = (event) => {
+  event.preventDefault();
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  if (!isMobile) {
+    window.location.href = CONTACT_URL;
+    return;
+  }
+  window.location.href = LINE_APP_URL;
+  window.setTimeout(() => {
+    window.location.href = CONTACT_URL;
+  }, 900);
+};
+
+// --- Icons ---
+const Icon = ({ children, className = "w-5 h-5", strokeWidth = 2 }) =>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+fill="none" stroke="currentColor" strokeWidth={strokeWidth}
+strokeLinecap="round" strokeLinejoin="round" className={className}>
+        {children}
+      </svg>;
+
+const ArrowRight = (props) =>
+<Icon {...props}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></Icon>;
+
+const Facebook = (props) =>
+<Icon {...props}><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></Icon>;
+
+const Twitter = (props) =>
+<Icon {...props}><path d="M4 4l7.5 10L4.5 20h2.1l5.9-6.4L16.8 20H20l-7.9-10.6L19.5 4h-2.1l-5.3 5.8L8 4z" /></Icon>;
+
+const Instagram = (props) =>
+<Icon {...props}>
+  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+</Icon>;
+
+const Youtube = (props) =>
+<Icon {...props}>
+  <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+  <path d="m10 15 5-3-5-3z" />
+</Icon>;
+
+const Linkedin = (props) =>
+<Icon {...props}>
+  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+  <rect width="4" height="12" x="2" y="9" />
+  <circle cx="4" cy="4" r="2" />
+</Icon>;
+
+const Line = (props) =>
+<Icon {...props}>
+  <path d="M21 11.5c0-4.142-4.03-7.5-9-7.5s-9 3.358-9 7.5c0 3.71 3.196 6.823 7.5 7.405V22l3.5-2.5c4.04-.5 7-3.5 7-7.5z" />
+  <path d="M9 13V10M9 13h2.2M13 13V10M13 13l2 -3v3M16.5 13V10" strokeWidth={1.5} />
+</Icon>;
+
+
+// --- Shared components ---
+const Divider = () =>
+<div className="py-8 flex justify-center">
+  <div className="h-px w-24 bg-[#8B6F3F]/30"></div>
+</div>;
+
+const PrimaryButton = ({ label, href = CONTACT_URL }) =>
+<a href={href} onClick={href === CONTACT_URL ? openLineContact : undefined} className="inline-flex items-center gap-3 text-white font-bold rounded-lg px-6 py-3 hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-black/20"
+   style={{ background: 'linear-gradient(135deg, #D69AA2 0%, #B76E79 45%, #8F4F5A 100%)' }}>
+  <span>{label}</span>
+  <ArrowRight className="w-5 h-5" strokeWidth={2.5} />
+</a>;
+
+const SolidButton = ({ label, href = CONTACT_URL }) =>
+<a href={href} onClick={href === CONTACT_URL ? openLineContact : undefined} className="inline-block bg-[#2A1F15] text-[#F5EDD8] font-bold rounded-lg px-8 py-3 hover:bg-[#3D2E1F] hover:-translate-y-0.5 transition-all duration-200">
+  {label}
+</a>;
+
+const ResponsiveCopy = ({ desktop, mobile, className = "", style }) =>
+<>
+  <p className={`${className} copy-pretty desktop-copy`} style={style}>{desktop}</p>
+  <p className={`${className} copy-pretty mobile-only`} style={style}>{mobile}</p>
+</>;
+
+
+// --- Hero ---
+const Hero = () =>
+<div id="top" className="relative w-full overflow-hidden" style={{ aspectRatio: '640 / 820' }}>
+  <video
+    className="absolute inset-0 w-full h-full object-cover"
+    autoPlay muted loop playsInline
+    src={window.__resources && window.__resources.heroVideo} />
+  <div
+    className="hero-overlay absolute inset-0" />
+  <div className="hero-content relative z-10 h-full flex flex-col items-center text-center px-6 pt-12 pb-10">
+    <div className="text-white">
+      <div className="font-display text-[28px] leading-[0.95] tracking-tight">ESv10</div>
+      <div className="text-[13px] tracking-[0.22em] font-medium mt-1">K-BEAUTY SALON DEVICE</div>
+    </div>
+    <div className="hero-spacer flex-1"></div>
+    <h1 className="hero-title hero-title-mobile font-display text-white text-[44px] leading-[1.1] tracking-tight max-w-[560px]">
+      お客様が驚くから、<br />リピートが続く。
+    </h1>
+    <p className="mt-5 text-white/85 text-[15px] leading-[1.6] max-w-[520px] desktop-copy">
+      韓国500サロン超で実証された次世代ビューティデバイス、ついに日本へ。<br />
+      LED3波長・加温・微細振動・マイクロカレント、4つの特許技術を1台に。<br />
+      施術後、毛穴の老廃物がデバイス上に"見える形"で残り、<br />
+      お客様自身が効果を実感する——その瞬間が、リピートと物販を生みます。
+    </p>
+    <a href={CONTACT_URL} onClick={openLineContact} className="hero-glass-button mt-8 inline-flex items-center gap-3 text-white font-semibold rounded-full px-8 py-4 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
+      <span>無料導入相談を予約する</span>
+      <ArrowRight className="w-5 h-5" strokeWidth={2.5} />
+    </a>
+  </div>
+</div>;
+
+
+// --- Pain Points ---
+const painPoints = [
+  { desktop: "効果を実感してもらえず、リピートに繋がらない", mobile: "リピートに繋がらない" },
+  { desktop: "「考えます」で終わり、結局ネットで買われてしまう", mobile: "物販につながらない" },
+  { desktop: "高額な機械は元がとれるか不安", mobile: "導入後の回収が不安" },
+  { desktop: "メニューを増やしても、客単価が思ったほど上がらない", mobile: "客単価が上がりにくい" }
+];
+
+const Intro = () =>
+<>
+  <div className="px-9 pt-10 pb-8">
+    <h2 className="font-display text-center text-[36px] leading-[1.15] tracking-tight">
+      こんなお悩み、<br />ありませんか?
+    </h2>
+  </div>
+  <div className="px-[42px] pb-8">
+    <div className="pain-point-grid grid grid-cols-2 gap-3" data-reveal-stagger>
+      {painPoints.map((p, i) => (
+        <div key={i} className="pain-point-card bg-[#EFE5CC] rounded-[12px] border border-[#8B6F3F]/15 px-5 py-6 flex flex-col gap-3">
+          <div className="pain-point-index font-display text-[22px] text-[#B76E79] leading-none">{String(i + 1).padStart(2, '0')}</div>
+          <p className="text-[14px] leading-[1.6] text-[#2A1F15] font-medium desktop-copy">{p.desktop}</p>
+          <p className="text-[14px] leading-[1.6] text-[#2A1F15] font-medium mobile-only">{p.mobile}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div className="intro-closing px-[42px] pb-14">
+    <ResponsiveCopy
+      className="text-center text-[17px] leading-[1.6] text-[#3D2E1F] font-semibold"
+      desktop={<>そのすべてを、ESv10──<br />施術 × ホームケア × 専用化粧品の3点パッケージが、<br />構造的に解決します。</>}
+      mobile="施術・ホームケア・専用化粧品をつなげ、売上導線をつくります。"
+    />
+  </div>
+</>;
+
+
+// --- Solution Overview ---
+const solutionCards = [
+  {
+    tag: "TREATMENT",
+    title: "サロン施術メニュー",
+    body: "LED3波長·加温·振動·マイクロカレントを統合した1台で、新しい施術メニューを即日構築。複合的なケアをひとつのデバイスで完結します。",
+    mobileBody: "1台で施術メニューを追加。複合ケアをシンプルに構築できます。"
+  },
+  {
+    tag: "RETAIL",
+    title: "施術後の納得を、ホームケア提案へ。",
+    body: "ESv10の施術体験と一緒に提案できる専用ラインだから、ただの商品販売ではなく「今日の肌を家でも続けたい」という自然なホームケア提案につながります。",
+    mobileBody: "施術後の納得を、自然なホームケア提案へつなげます。"
+  },
+  {
+    tag: "SUPPORT",
+    title: "ESNAHによる運用伴走",
+    body: "日本国内代理店ESNAHが、施術プロトコル·スタッフ研修·集客素材までサロンに伴走します。",
+    mobileBody: "導入後の運用・研修・販促まで、サロンに伴走します。"
+  }
+];
+
+const SolutionOverview = () =>
+<>
+  <div className="px-9 pt-2 pb-6">
+    <div className="text-center text-[12px] tracking-[0.32em] text-[#8B6F3F] font-semibold mb-4">SOLUTION</div>
+    <h2 className="font-display text-center text-[36px] leading-[1.15] tracking-tight">
+      見える体験を、<br />サロンの売上導線へ。
+    </h2>
+  </div>
+  <div className="px-[42px] pb-6">
+    <ResponsiveCopy
+      className="text-center text-[15px] leading-[1.7] text-[#3D2E1F]"
+      desktop={<>ESv10は、機器を置くだけの美容デバイスではありません。<br />施術メニュー、専用化粧品、導入後の運用サポートをひとつにし、<br />初回体験からホームケア提案までを自然につなげるサロン向けパッケージです。</>}
+      mobile="機器・施術・専用化粧品・運用支援をひとつに。初回体験からホームケア提案までつなげます。"
+    />
+  </div>
+  <div className="px-[42px] pb-12">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" data-reveal-stagger>
+      {solutionCards.map((c, i) => (
+        <div key={i} className="bg-[#EFE5CC] border border-[#8B6F3F]/15 rounded-[14px] p-5 flex flex-col">
+          <div className="text-[10px] tracking-[0.28em] text-[#B76E79] font-semibold mb-3">{c.tag}</div>
+          <div className="font-semibold text-[15px] text-[#2A1F15] leading-[1.35] mb-2">{c.title}</div>
+          <p className="text-[12px] leading-[1.6] text-[#5C4A3A] desktop-copy">{c.body}</p>
+          <p className="text-[12px] leading-[1.6] text-[#5C4A3A] mobile-only">{c.mobileBody}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</>;
+
+
+// --- Home Care Lineup ---
+const homeCareProducts = [
+  {
+    category: "CLEANSE",
+    name: "ES Ultra Moist Micro Cleansing Foam",
+    jpName: "ウルトラモイスト マイクロ クレンジングフォーム",
+    image: "assets/products/cleansing-foam.jpg",
+    lead: "毛穴汚れ・角質ケアに。",
+    body: "AHA・PHA・BHA配合で、毛穴の皮脂汚れや古い角質をやさしくオフ。すっきり洗い上げながら、うるおい感を残します。",
+    tags: ["毛穴", "角質", "洗顔"]
+  },
+  {
+    category: "HYDRATE",
+    name: "ES Mayu Aqua Gel",
+    jpName: "マユ アクアジェル",
+    image: "assets/products/mayu-aqua-gel.jpg",
+    lead: "軽いジェルで、うるおいをキープ。",
+    body: "馬油由来の保湿成分を配合。べたつきにくいジェルクリームが、肌にうるおいとツヤを与えます。",
+    tags: ["保湿", "ツヤ", "ジェル"]
+  },
+  {
+    category: "SOOTHE",
+    name: "ES EXO-AG Soothing Serum",
+    jpName: "EXO-AG スージングセラム",
+    image: "assets/products/soothing-serum.jpg",
+    lead: "鎮静・保湿・ツヤ感をサポート。",
+    body: "みずみずしいジェルタイプの美容液。乾燥や外部刺激を受けた肌にうるおいを与え、なめらかな肌印象へ導きます。",
+    tags: ["鎮静", "保湿", "美容液"]
+  },
+  {
+    category: "REPAIR",
+    name: "ES EXO-AG Derma Cream",
+    jpName: "EXO-AG ダーマクリーム",
+    image: "assets/products/derma-cream.jpg",
+    lead: "ダメージ肌の保湿・ハリケアに。",
+    body: "べたつきにくいクリームテクスチャー。水分・油分バランスを整え、しっとり落ち着いた肌状態をサポートします。",
+    tags: ["ハリ", "保湿", "クリーム"],
+    crop: {
+      "--product-scale": "1.085",
+      "--product-hover-scale": "1.105",
+      "--product-zoom-from": "1.06",
+      "--product-position": "center 53%"
+    }
+  },
+  {
+    category: "PROTECT",
+    name: "ES S.O.S Daily Shield Airy Touch Sunscreen",
+    jpName: "デイリーシールド エアリータッチ サンスクリーン",
+    image: "assets/products/sunscreen.jpg",
+    lead: "毎日の紫外線・熱ダメージ対策に。",
+    body: "SPF50+ / PA++++。軽やかな使用感で肌に密着し、紫外線や熱による乾燥ダメージから肌を守ります。",
+    tags: ["UV", "SPF50+", "PA++++"]
+  },
+  {
+    category: "LIFT",
+    name: "ES Chitosan Lifting Complex Ampoule",
+    jpName: "キトサン リフティング コンプレックス アンプル",
+    image: "assets/products/chitosan-ampoule.jpg",
+    lead: "引き締まった印象のホームケアに。",
+    body: "キトサン由来成分が肌表面にうるおい膜を形成。ハリ感のある、すっきりとした肌印象へ導きます。",
+    tags: ["ハリ", "リフティング", "アンプル"],
+    crop: {
+      "--product-scale": "1.105",
+      "--product-hover-scale": "1.125",
+      "--product-zoom-from": "1.08",
+      "--product-position": "44% center",
+      "--product-origin": "44% center"
+    }
+  }
+];
+
+const HomeCareLineup = () => {
+  const trackRef = useRef(null);
+  const [activeProduct, setActiveProduct] = useState(0);
+
+  const scrollToProduct = (index) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const nextIndex = Math.max(0, Math.min(index, homeCareProducts.length - 1));
+    const target = track.children[nextIndex];
+    if (!target) return;
+    track.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+    setActiveProduct(nextIndex);
+  };
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    let frame = null;
+    const updateActive = () => {
+      const cards = Array.from(track.children);
+      const nextIndex = cards.reduce((bestIndex, card, index) => {
+        const bestCard = cards[bestIndex];
+        return Math.abs(card.offsetLeft - track.scrollLeft) < Math.abs(bestCard.offsetLeft - track.scrollLeft)
+          ? index
+          : bestIndex;
+      }, 0);
+      setActiveProduct(nextIndex);
+    };
+    const onScroll = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updateActive);
+    };
+
+    updateActive();
+    track.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      track.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  return (
+    <>
+      <div className="product-lineup-shell px-[42px] pb-12">
+        <div className="text-center text-[12px] tracking-[0.32em] text-[#8B6F3F] font-semibold mb-4">HOME CARE LINEUP</div>
+        <h2 className="font-display text-center text-[36px] leading-[1.15] tracking-tight mb-5">
+          施術後の納得を、<br />ホームケア提案へ。
+        </h2>
+        <ResponsiveCopy
+          className="text-center text-[14px] leading-[1.7] text-[#3D2E1F] mb-8"
+          desktop={<>ESv10の施術体験と一緒に提案できる、目的別ホームケアライン。<br />お客様の肌状態や悩みに合わせて、自然な物販導線をつくります。</>}
+          mobile="施術体験と一緒に提案できる、目的別ホームケアライン。自然な物販導線をつくります。"
+        />
+        <div className="home-care-video-feature" data-reveal>
+          <div className="home-care-video-card">
+            <video
+              autoPlay muted loop playsInline
+              preload="metadata"
+              poster="assets/products/home-care-lineup-poster.jpg"
+              src="assets/products/home-care-lineup.mp4"
+            />
+            <div className="home-care-video-badge">ES HOME CARE</div>
+          </div>
+          <div className="home-care-video-copy">
+            <div className="text-[10px] tracking-[0.28em] text-[#B76E79] font-semibold mb-3">RETAIL FLOW</div>
+            <h3 className="font-display text-[24px] leading-[1.35] text-[#2A1F15] mb-3">
+              施術後の肌実感を、<br />ホームケア提案へ。
+            </h3>
+            <p className="text-[13px] leading-[1.7] text-[#5C4A3A]">
+              サロン施術と一緒に見せられる専用ラインだから、自然に物販導線をつくれます。
+            </p>
+            <div className="home-care-video-points">
+              <div className="home-care-video-point">施術後の納得感をそのまま提案へ</div>
+              <div className="home-care-video-point">肌悩みに合わせて選びやすいライン</div>
+              <div className="home-care-video-point">サロンのリテール売上を後押し</div>
+            </div>
+          </div>
+        </div>
+        <div className="product-carousel-frame">
+          <div ref={trackRef} className="product-lineup-track">
+            {homeCareProducts.map((p, i) => (
+              <div
+                key={i}
+                className={`product-card ${activeProduct === i ? "is-active" : ""} bg-[#F8F1DF] border border-[#8B6F3F]/15 rounded-[14px] overflow-hidden`}
+                style={p.crop || undefined}>
+                <div className="product-image-frame">
+                  <img src={p.image} alt={p.jpName} loading="lazy" />
+                </div>
+                <div className="px-4 pt-4 pb-5">
+                  <div className="text-[10px] tracking-[0.28em] text-[#B76E79] font-semibold mb-2">{p.category}</div>
+                  <h3 className="font-semibold text-[14px] leading-[1.35] text-[#2A1F15] mb-1.5">{p.jpName}</h3>
+                  <p className="text-[12px] leading-[1.45] text-[#8B6F3F] font-semibold mb-2">{p.lead}</p>
+                  <p className="text-[12px] leading-[1.6] text-[#5C4A3A] mb-3">{p.body}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {p.tags.map((tag) => (
+                      <span key={tag} className="text-[10px] leading-none px-2 py-1 rounded-full border border-[#B8985A]/30 text-[#8B6F3F] bg-[#F5EDD8]/70">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <button
+            type="button"
+            aria-label="前の商品を見る"
+            className="product-carousel-arrow product-carousel-arrow-left"
+            disabled={activeProduct === 0}
+            onClick={() => scrollToProduct(activeProduct - 1)}>
+            <ArrowRight className="w-4 h-4 rotate-180" strokeWidth={2.4} />
+          </button>
+          <button
+            type="button"
+            aria-label="次の商品を見る"
+            className="product-carousel-arrow product-carousel-arrow-right"
+            disabled={activeProduct === homeCareProducts.length - 1}
+            onClick={() => scrollToProduct(activeProduct + 1)}>
+            <ArrowRight className="w-4 h-4" strokeWidth={2.4} />
+          </button>
+        </div>
+        <div className="product-carousel-dots" aria-label="商品スライド位置">
+          {homeCareProducts.map((p, i) => (
+            <button
+              key={p.name}
+              type="button"
+              aria-label={`${i + 1}番目の商品を見る`}
+              className={`product-carousel-dot ${activeProduct === i ? "is-active" : ""}`}
+              onClick={() => scrollToProduct(i)}
+            />
+          ))}
+        </div>
+      </div>
+    </>
+  );
+};
+
+
+// --- Transform / TECHNOLOGY ---
+const techCards = [
+  {
+    tag: "TECH 01",
+    title: "3波長 LEDライトセラピー",
+    body: "Blue 455-465nm(リフティング·肌鎮静) / Red 620-630nm(アンチエイジング·しわケア) / Yellow 585-595nm(美白)。3モード切替で肌状態に合わせた施術を。",
+    mobileBody: "3つのLEDモードで、肌状態に合わせた施術へ。"
+  },
+  {
+    tag: "TECH 02",
+    title: "42°C 加温システム",
+    body: "コラーゲンの生成をサポートし、肌のテンションを和らげる最適温度。有効成分の浸透も同時に促進します。",
+    mobileBody: "心地よい温感で、施術体験と成分なじみをサポート。"
+  },
+  {
+    tag: "TECH 03",
+    title: "微細振動 125-250Hz",
+    body: "独自周波数の振動が、毛穴の奥の皮脂·油分粒子·化粧品残留物を物理的に剥離します。",
+    mobileBody: "微細振動で、毛穴汚れへ物理的にアプローチ。"
+  },
+  {
+    tag: "TECH 04",
+    title: "マイクロカレント (Ion Head)",
+    body: "微弱電流が化粧品の浸透を補助しながら、毛穴の老廃物を表面まで引き上げる──ESv10最大の差別化技術。",
+    mobileBody: "微弱電流で、浸透補助と見える抽出体験へ。"
+  }
+];
+
+const techSequenceFrameCount = 298;
+const techSequenceFrameSrc = (index) =>
+  `assets/tech-sequence-smooth/frame-${String(index + 1).padStart(3, "0")}.jpg`;
+
+const Transform = () => {
+  const sectionRef = useRef(null);
+  const techCanvasRef = useRef(null);
+  const [activeTech, setActiveTech] = useState(0);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const canvas = techCanvasRef.current;
+    const context = canvas && canvas.getContext("2d", { alpha: false });
+    if (!section || !canvas || !context) return;
+
+    let disposed = false;
+    let frame = null;
+    let preloadTimer = null;
+    let preloadCursor = 0;
+    let currentFrame = 0;
+    let lastDrawnFrame = -1;
+    const images = new Array(techSequenceFrameCount);
+    const loading = new Set();
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+    const pixelRatio = () => Math.min(2, window.devicePixelRatio || 1);
+
+    const sizeCanvas = () => {
+      const rect = canvas.getBoundingClientRect();
+      const ratio = pixelRatio();
+      const width = Math.max(1, Math.round(rect.width * ratio));
+      const height = Math.max(1, Math.round(rect.height * ratio));
+
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      return rect;
+    };
+
+    const drawImageCover = (image, index) => {
+      const rect = sizeCanvas();
+      if (!rect.width || !rect.height) return;
+
+      const canvasRatio = rect.width / rect.height;
+      const imageRatio = image.naturalWidth / image.naturalHeight;
+      let drawWidth = rect.width;
+      let drawHeight = rect.height;
+      let drawX = 0;
+      let drawY = 0;
+
+      if (imageRatio > canvasRatio) {
+        drawHeight = rect.height;
+        drawWidth = drawHeight * imageRatio;
+        drawX = (rect.width - drawWidth) / 2;
+      } else {
+        drawWidth = rect.width;
+        drawHeight = drawWidth / imageRatio;
+        drawY = (rect.height - drawHeight) / 2;
+      }
+
+      context.fillStyle = "#1F1712";
+      context.fillRect(0, 0, rect.width, rect.height);
+      context.drawImage(image, drawX, drawY, drawWidth, drawHeight);
+      lastDrawnFrame = index;
+    };
+
+    const requestImage = (index) => {
+      const safeIndex = clamp(index, 0, techSequenceFrameCount - 1);
+      if (images[safeIndex] || loading.has(safeIndex)) return;
+
+      loading.add(safeIndex);
+      const image = new Image();
+      image.decoding = "async";
+      image.onload = () => {
+        const decoded = image.decode ? image.decode().catch(() => {}) : Promise.resolve();
+        decoded.then(() => {
+          loading.delete(safeIndex);
+          if (disposed) return;
+          images[safeIndex] = image;
+          if (lastDrawnFrame < 0 || safeIndex === currentFrame) {
+            drawFrame(currentFrame);
+          }
+        });
+      };
+      image.onerror = () => {
+        loading.delete(safeIndex);
+      };
+      image.src = techSequenceFrameSrc(safeIndex);
+    };
+
+    const nearestLoadedFrame = (index) => {
+      if (images[index]) return index;
+      for (let distance = 1; distance < techSequenceFrameCount; distance += 1) {
+        const before = index - distance;
+        const after = index + distance;
+        if (before >= 0 && images[before]) return before;
+        if (after < techSequenceFrameCount && images[after]) return after;
+      }
+      return -1;
+    };
+
+    const shouldDrawFrame = (index) => {
+      const rect = canvas.getBoundingClientRect();
+      const ratio = pixelRatio();
+      const width = Math.max(1, Math.round(rect.width * ratio));
+      const height = Math.max(1, Math.round(rect.height * ratio));
+      return index !== lastDrawnFrame || canvas.width !== width || canvas.height !== height;
+    };
+
+    const drawFrame = (index) => {
+      const safeIndex = clamp(index, 0, techSequenceFrameCount - 1);
+      currentFrame = safeIndex;
+      requestImage(safeIndex);
+
+      const loadedIndex = images[safeIndex] ? safeIndex : (lastDrawnFrame < 0 ? nearestLoadedFrame(safeIndex) : -1);
+      if (loadedIndex >= 0 && shouldDrawFrame(loadedIndex)) {
+        drawImageCover(images[loadedIndex], loadedIndex);
+      }
+    };
+
+    const preloadAround = (index) => {
+      for (let distance = 0; distance <= 16; distance += 1) {
+        requestImage(index - distance);
+        requestImage(index + distance);
+      }
+    };
+
+    const preloadAll = () => {
+      if (disposed) return;
+
+      let batch = 0;
+      while (batch < 8 && preloadCursor < techSequenceFrameCount) {
+        requestImage(preloadCursor);
+        preloadCursor += 1;
+        batch += 1;
+      }
+
+      if (preloadCursor < techSequenceFrameCount) {
+        preloadTimer = window.setTimeout(preloadAll, 36);
+      }
+    };
+
+    const update = () => {
+      frame = null;
+      const rect = section.getBoundingClientRect();
+      const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 1;
+      const scrollable = Math.max(1, rect.height - viewportHeight);
+      const progress = clamp(-rect.top / scrollable, 0, 1);
+      const stepProgress = progress * techCards.length;
+      const nextIndex = Math.min(techCards.length - 1, Math.floor(stepProgress));
+      const localProgress = clamp(stepProgress - nextIndex, 0, 1);
+      const fadeIn = clamp(localProgress / 0.1, 0, 1);
+      const fadeOut = clamp((1 - localProgress) / 0.1, 0, 1);
+      const copyOpacity = Math.min(fadeIn, fadeOut);
+      const copyY = (1 - copyOpacity) * 28;
+
+      section.style.setProperty("--tech-progress", progress.toFixed(4));
+      section.style.setProperty("--tech-local-progress", localProgress.toFixed(4));
+      section.style.setProperty("--tech-copy-opacity", copyOpacity.toFixed(4));
+      section.style.setProperty("--tech-copy-y", `${copyY.toFixed(1)}px`);
+      setActiveTech((prev) => (prev === nextIndex ? prev : nextIndex));
+
+      const targetFrame = Math.round(progress * (techSequenceFrameCount - 1));
+
+      preloadAround(targetFrame);
+      drawFrame(targetFrame);
+    };
+
+    const requestUpdate = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    requestImage(0);
+    requestImage(1);
+    requestImage(techSequenceFrameCount - 1);
+    preloadAll();
+    requestUpdate();
+
+    return () => {
+      disposed = true;
+      if (frame) cancelAnimationFrame(frame);
+      if (preloadTimer) window.clearTimeout(preloadTimer);
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", requestUpdate);
+    };
+  }, []);
+
+  return (
+    <>
+      <div className="px-9 pb-6">
+        <div className="text-center text-[12px] tracking-[0.32em] text-[#8B6F3F] font-semibold mb-4">TECHNOLOGY</div>
+        <h2 className="font-display text-center text-[34px] leading-[1.2] tracking-tight">
+          特許技術が支える、<br />1台4機能のサロンデバイス。
+        </h2>
+      </div>
+      <div className="px-[42px] pb-8">
+        <ResponsiveCopy
+          className="text-center text-[15px] leading-[1.7] text-[#3D2E1F]"
+          desktop={<>LED光線·加温·振動·マイクロカレント。<br />すべての施術に必要な4つの技術を、ひとつの手のひらに。</>}
+          mobile="4つの機能を1台に。毛穴ケアの体験価値を、サロンメニューにしやすい設計です。"
+        />
+      </div>
+      <div className="pb-10">
+        <section ref={sectionRef} className="tech-cinematic-section" aria-label="ESv10 technology scroll interaction">
+          <div className="tech-cinematic-sticky">
+            <div className="tech-cinematic-layout">
+              <div className="tech-cinematic-media">
+                <canvas
+                  ref={techCanvasRef}
+                  className="tech-cinematic-canvas"
+                  aria-hidden="true"
+                />
+              </div>
+              <div className="tech-cinematic-copy-stack">
+                {techCards.map((p, i) =>
+                  <div
+                    key={p.tag}
+                    className={`tech-cinematic-copy ${activeTech === i ? "is-active" : ""}`}
+                    aria-hidden={activeTech !== i}
+                  >
+                    <div className="tech-cinematic-copy-inner">
+                      <div className="tech-cinematic-kicker">{p.tag}</div>
+                      <div className="tech-cinematic-title">{p.title}</div>
+                      <p className="tech-cinematic-body desktop-copy">{p.body}</p>
+                      <p className="tech-cinematic-body mobile-only">{p.mobileBody}</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+            <div className="tech-scroll-cue" aria-hidden="true">
+              <span>SCROLL</span>
+              <i />
+            </div>
+          </div>
+        </section>
+      </div>
+      <div className="step-process-media px-[42px] pb-4">
+        <div className="step-process-card bg-[#EFE5CC] rounded-[14px] border border-[#8B6F3F]/15 p-3">
+          <video
+            autoPlay muted loop playsInline
+            className="w-full h-auto rounded-[10px] bg-[#EFE5CC]"
+            src={window.__resources && window.__resources.section2Video}
+          />
+        </div>
+      </div>
+      <div className="px-[42px] pb-10">
+        <ResponsiveCopy
+          className="text-center text-[14px] leading-[1.65]"
+          style={{ color: '#5C4A3A' }}
+          desktop={<>クレンジング → 専用マスク 5～10分 → ESv10で15分マッサージ。<br />たった3ステップで、毛穴の老廃物がデバイスに見える形で抽出されます。</>}
+          mobile="専用マスク後、ESv10で15分。毛穴汚れが見える体験へ。"
+        />
+      </div>
+    </>
+  );
+};
+
+
+// --- Features ---
+const features = [
+  {
+    tag: "01",
+    title: "お客様自身が「見える結果」を体感",
+    body: "施術後、デバイス上に毛穴の老廃物が目で見て抽出されます。「効果を実感する」体験そのものが、初回からのリピートを生みます。",
+    mobileBody: "施術後にその場で見えるから、納得感につながります。"
+  },
+  {
+    tag: "02",
+    title: "ホームケア提案につながる導線",
+    body: "施術で終わらせず、専用化粧品を使ったホームケアまで自然にご案内しやすい設計です。",
+    mobileBody: "施術後の流れで、ホームケアまで提案しやすい設計です。"
+  },
+  {
+    tag: "03",
+    title: "1台4機能の統合デバイス",
+    body: "LED3波長·加温·振動·マイクロカレント。複合的な施術メニューを1台で構築できます。",
+    mobileBody: "4つの機能を1台に。新メニュー化しやすい構成です。"
+  },
+  {
+    tag: "04",
+    title: "美容大国・韓国で培われた実績",
+    body: "韓国・台湾で500店舗以上の導入実績が公開されているESv10。サロン現場での体験価値を重視して広がってきた、韓国発の毛穴ケアデバイスです。",
+    mobileBody: "韓国・台湾で500店舗以上導入。韓国発の毛穴ケアデバイスです。"
+  }
+];
+
+const Features = () =>
+<>
+  <div className="px-9 pb-8">
+    <div className="text-center text-[12px] tracking-[0.32em] text-[#8B6F3F] font-semibold mb-4">FOUR PILLARS</div>
+    <h2 className="font-display text-center text-[46px] leading-[1.05] tracking-tight">
+      ESv10が選ばれる、<br />4つの理由。
+    </h2>
+  </div>
+  <div className="px-[42px] pb-12">
+    <div className="grid grid-cols-2 gap-3" data-reveal-stagger>
+      {features.map((f, i) =>
+        <div key={i} className="bg-[#EFE5CC] rounded-[14px] p-6 border border-[#8B6F3F]/15">
+          <div className="font-display text-[28px] text-[#B76E79] leading-none mb-4">{f.tag}</div>
+          <div className="font-semibold text-[15px] text-[#2A1F15] mb-2 leading-[1.35]">{f.title}</div>
+          <p className="text-[13px] leading-[1.6] text-[#5C4A3A] desktop-copy">{f.body}</p>
+          <p className="text-[13px] leading-[1.6] text-[#5C4A3A] mobile-only">{f.mobileBody}</p>
+        </div>
+      )}
+    </div>
+  </div>
+</>;
+
+
+const beforeAfterCases = [
+  "assets/results/before-after-new-01.jpg",
+  "assets/results/before-after-02.jpg",
+  "assets/results/before-after-new-02.jpg",
+  "assets/results/before-after-new-03.jpg",
+  "assets/results/before-after-new-04.jpg",
+  "assets/results/before-after-08.jpg"
+];
+
+const BeforeAfterCarousel = () => {
+  const trackRef = useRef(null);
+  const [activeCase, setActiveCase] = useState(0);
+
+  const scrollToCase = (index) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const nextIndex = Math.max(0, Math.min(index, beforeAfterCases.length - 1));
+    const target = track.children[nextIndex];
+    if (!target) return;
+    track.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+    setActiveCase(nextIndex);
+  };
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    let frame = null;
+    const updateActive = () => {
+      const cards = Array.from(track.children);
+      const nextIndex = cards.reduce((bestIndex, card, index) => {
+        const bestCard = cards[bestIndex];
+        return Math.abs(card.offsetLeft - track.scrollLeft) < Math.abs(bestCard.offsetLeft - track.scrollLeft)
+          ? index
+          : bestIndex;
+      }, 0);
+      setActiveCase(nextIndex);
+    };
+    const onScroll = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updateActive);
+    };
+
+    updateActive();
+    track.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      track.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  return (
+    <div className="px-[42px] pb-8">
+      <div className="before-after-carousel-frame">
+        <div ref={trackRef} className="before-after-track">
+          {beforeAfterCases.map((src, i) => (
+            <figure key={src} className="before-after-slide">
+              <div className="before-after-image-wrap">
+                <img src={src} alt={`ESv10 Before After case ${i + 1}`} loading={i === 0 ? "eager" : "lazy"} />
+              </div>
+              <figcaption className="before-after-case-label">
+                <span className="text-[10px] tracking-[0.28em] text-[#B76E79] font-semibold">CASE {String(i + 1).padStart(2, "0")}</span>
+                <span className="text-[12px] leading-none text-[#8B6F3F] font-semibold">{i + 1} / {beforeAfterCases.length}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <button
+          type="button"
+          aria-label="前のビフォーアフターを見る"
+          className="before-after-arrow before-after-arrow-left"
+          disabled={activeCase === 0}
+          onClick={() => scrollToCase(activeCase - 1)}>
+          <ArrowRight className="w-4 h-4 rotate-180" strokeWidth={2.4} />
+        </button>
+        <button
+          type="button"
+          aria-label="次のビフォーアフターを見る"
+          className="before-after-arrow before-after-arrow-right"
+          disabled={activeCase === beforeAfterCases.length - 1}
+          onClick={() => scrollToCase(activeCase + 1)}>
+          <ArrowRight className="w-4 h-4" strokeWidth={2.4} />
+        </button>
+      </div>
+      <div className="before-after-dots" aria-label="ビフォーアフタースライド位置">
+        {beforeAfterCases.map((src, i) => (
+          <button
+            key={src}
+            type="button"
+            aria-label={`${i + 1}番目のビフォーアフターを見る`}
+            className={`before-after-dot ${activeCase === i ? "is-active" : ""}`}
+            onClick={() => scrollToCase(i)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+
+// --- Results ---
+const Results = () =>
+<>
+  <div className="px-9 pb-8">
+    <h2 className="font-display text-center text-[46px] leading-[1.05] tracking-tight">
+      見える実感が、<br />サロン体験を変える。
+    </h2>
+  </div>
+  <div className="px-[42px] pb-8">
+    <ResponsiveCopy
+      className="text-center text-[15px] leading-[1.7] text-[#3D2E1F]"
+      desktop={<>毛穴ケアの価値を、言葉だけで伝えるのではなく、<br />施術後にその場で確認できる体験へ。<br />お客様の納得感を高め、サロンへの信頼につなげます。</>}
+      mobile="施術後にその場で確認できるから、納得感と信頼につながります。"
+    />
+  </div>
+
+  {/* TOP — VISIBLE EXTRACTION main card */}
+  <div className="px-[42px] pb-4">
+    <div className="relative overflow-hidden rounded-[16px] border border-[#8B6F3F]/20" style={{ aspectRatio: '16 / 11' }} data-reveal>
+      <video
+        className="absolute inset-0 w-full h-full object-cover"
+        autoPlay muted loop playsInline
+        src="assets/sebum-extraction.mp4"
+      />
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.78) 100%)' }} />
+      <div className="absolute top-3 left-3 bg-[#2A1F15]/85 backdrop-blur-sm text-[#F5EDD8] text-[10px] font-semibold tracking-[0.22em] px-2.5 py-1 rounded">
+        VISIBLE EXTRACTION
+      </div>
+      <div className="absolute bottom-4 left-4 right-4">
+        <div className="font-display text-white text-[28px] leading-[1.15] tracking-tight max-w-[480px]">
+          毛穴の老廃物が、<br />デバイスに残る。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <BeforeAfterCarousel />
+
+  <div className="px-[42px] pb-6 space-y-4">
+    {[
+      {
+        desktop: "最後にデバイスを見せた瞬間、その場でホームケア商品をご購入いただきました。",
+        mobile: <>最後にデバイスを見せた瞬間、<br />その場でホームケア商品をご購入いただきました。</>
+      },
+      {
+        desktop: "施術だけで終わらず、ホームケアまでつなげやすいのが魅力です。無理に売るのではなく、必要性を伝えやすくなりました。",
+        mobile: <>施術だけで終わらず、ホームケアまでつなげやすいのが魅力です。<br />無理に売るのではなく、必要性を伝えやすくなりました。</>
+      },
+      {
+        desktop: "韓国の肌管理に興味を持つお客様が多く、施術後の反応も良いです。“日本で受けられる韓国発の毛穴ケア”として打ち出してから、新しいお客様からのお問い合わせも増えました。",
+        mobile: <>韓国の肌管理に興味を持つお客様が多く、施術後の反応も良いです。<br />“日本で受けられる韓国発の毛穴ケア”として打ち出してから、新しいお客様からのお問い合わせも増えました。</>
+      }
+    ].map((quote, i) => (
+      <div key={i} className="testimonial-card-mobile bg-[#EFE5CC] rounded-[12px] border-l-2 border-[#B76E79] px-6 py-5">
+        <p className="font-display text-[20px] leading-[1.4] text-[#2A1F15] mb-2 desktop-copy">「{quote.desktop}」</p>
+        <p className="testimonial-quote-mobile font-display text-[20px] leading-[1.4] text-[#2A1F15] mb-2 mobile-only">「{quote.mobile}」</p>
+        <div className="text-[12px] tracking-[0.18em] text-[#5C4A3A]">— 導入サロン様</div>
+      </div>
+    ))}
+  </div>
+
+</>;
+
+
+// --- Stats Banner ---
+const Stats = () =>
+<div className="px-[42px] pb-12">
+  <div className="bg-[#2A1F15] rounded-[14px] px-8 py-10 text-center" data-reveal>
+    <div className="text-[11px] tracking-[0.32em] text-[#B76E79] font-semibold mb-6">BY THE NUMBERS</div>
+    <div className="grid grid-cols-3 gap-3">
+      <div>
+        <div className="font-display text-[36px] text-[#F5EDD8] leading-none">30<span className="text-[22px] text-[#B8985A]">+</span></div>
+        <div className="text-[11px] text-[#B8985A]/90 mt-1.5">サロン</div>
+        <div className="text-[10px] tracking-[0.14em] text-[#B8985A]/70 mt-3 leading-[1.5]">日本国内導入サロン<br/>(継続拡大中)</div>
+      </div>
+      <div className="border-x border-[#B8985A]/20 px-2">
+        <div className="font-display text-[36px] text-[#F5EDD8] leading-none">500<span className="text-[22px] text-[#B8985A]">+</span></div>
+        <div className="text-[11px] text-[#B8985A]/90 mt-1.5">サロン</div>
+        <div className="text-[10px] tracking-[0.14em] text-[#B8985A]/70 mt-3 leading-[1.5]">韓国エステサロン<br/>導入実績</div>
+      </div>
+      <div>
+        <div className="font-display text-[36px] text-[#F5EDD8] leading-none">8<span className="text-[22px] text-[#B8985A]">種+</span></div>
+        <div className="text-[11px] text-[#B8985A]/90 mt-1.5">&nbsp;</div>
+        <div className="text-[10px] tracking-[0.14em] text-[#B8985A]/70 mt-3 leading-[1.5]">連携化粧品<br/>ラインナップ</div>
+      </div>
+    </div>
+  </div>
+</div>;
+
+
+// --- Business Model (replaces Simulator) ---
+const businessCards = [
+  {
+    tag: "①",
+    title: "施術単価アップ",
+    body: "今あるフェイシャルメニューにESv10を組み合わせ、新しい毛穴ケアメニューとして提案。既存メニューの価値を高め、客単価アップにつなげます。",
+    mobileBody: "今あるメニューに加えて、客単価アップへ。"
+  },
+  {
+    tag: "②",
+    title: "デバイス販売",
+    body: "サロンで体験したESv10を、ご自宅用デバイスとしてお客様に提案。「家でも続けたい」ニーズに応え、販売売上をつくります。",
+    mobileBody: "体験後の「家でも続けたい」を、販売につなげます。"
+  },
+  {
+    tag: "③",
+    title: "消耗品リピート",
+    body: "専用パックや化粧品など、デバイス使用に必要な商材を継続提案。購入後も、使うたびにリピート売上が生まれます。",
+    mobileBody: "専用パック・化粧品で、継続売上をつくります。"
+  }
+];
+
+const BusinessModel = () =>
+<>
+  <div className="px-9 pb-3">
+    <div className="text-center text-[12px] tracking-[0.32em] text-[#8B6F3F] font-semibold mb-4">BUSINESS MODEL</div>
+    <h2 className="font-display text-center text-[36px] leading-[1.15] tracking-tight">
+      施術・デバイス販売・消耗品。<br />1台の導入から、3つの売上へ。
+    </h2>
+  </div>
+  <div className="px-[42px] pb-6 pt-3">
+    <ResponsiveCopy
+      className="text-center text-[15px] leading-[1.7] text-[#3D2E1F]"
+      desktop={<>ESv10は、施術メニュー・ホームケア用デバイス販売・専用商材をつなげる導入パッケージです。<br />今あるサロンメニューに加えることで、売上の入口を自然に増やします。</>}
+      mobile="施術・販売・継続購入まで。ESv10は売上の入口を増やすパッケージです。"
+    />
+  </div>
+  <div className="px-[42px] pb-8">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" data-reveal-stagger>
+      {businessCards.map((c, i) => (
+        <div key={i} className="bg-[#EFE5CC] border border-[#8B6F3F]/15 rounded-[14px] p-5 flex flex-col">
+          <div className="font-display text-[40px] text-[#B76E79] leading-none mb-3">{c.tag}</div>
+          <div className="font-semibold text-[16px] text-[#2A1F15] leading-[1.3] mb-2">{c.title}</div>
+          <p className="text-[12px] leading-[1.65] text-[#5C4A3A] desktop-copy">{c.body}</p>
+          <p className="text-[12px] leading-[1.65] text-[#5C4A3A] mobile-only">{c.mobileBody}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div className="px-[42px] pb-10">
+    <ResponsiveCopy
+      className="text-center text-[14px] leading-[1.7] text-[#3D2E1F]"
+      desktop={<>施術で終わらず、販売と継続購入まで。<br />ESv10は、サロンの売上ポイントを増やすためのパッケージです。</>}
+      mobile="施術だけで終わらない。販売と継続購入までつなげます。"
+    />
+  </div>
+</>;
+
+
+// --- Mid CTA ---
+const MidCTA = () =>
+<div className="px-[42px] pb-12">
+  <div className="bg-[#2A1F15] rounded-[14px] px-7 py-10 text-center" data-reveal>
+    <p className="font-display text-[#F5EDD8] text-[24px] leading-[1.4] tracking-tight mb-5">
+      サロンの即戦力となる驚異の体感性を<br />まずは無料体験会でご体感ください。
+    </p>
+    <ResponsiveCopy
+      className="text-[12px] leading-[1.7] text-[#B8985A] mb-6"
+      desktop="「プロの厳しい目で、その場での『目に見える変化』をお確かめください。」"
+      mobile="まずは無料体験会で、見える変化をご確認ください。"
+    />
+    <div className="flex justify-center">
+      <PrimaryButton label="無料体験会を予約する" />
+    </div>
+  </div>
+</div>;
+
+
+// --- Deployment Journey ---
+const processSteps = [
+  {
+    step: "STEP 01",
+    title: "無料導入相談",
+    body: "オンラインまたは対面で、サロンの立地·客層·既存メニューをヒアリング。最適な導入プランをESNAHからご提案します。",
+    mobileBody: "サロン状況を伺い、導入プランをご提案します。"
+  },
+  {
+    step: "STEP 02",
+    title: "デモ·トライアル",
+    body: "ESv10をサロンで実際に体験。スタッフ同士で施術し合い、操作感と「老廃物が見える」効果をその場でご確認いただけます。",
+    mobileBody: "実際に触って、操作感と体験価値を確認。"
+  },
+  {
+    step: "STEP 03",
+    title: "契約·納品",
+    body: "ESv10本体 + 専用マスク + 連携化粧品ライン一式をお届け。設置·初期設定までESNAHが対応します。",
+    mobileBody: "本体・専用商材をお届けし、初期設定まで対応。"
+  },
+  {
+    step: "STEP 04",
+    title: "スタッフ研修 (約3時間)",
+    body: "ESNAHの研修担当が訪問または出張で対応。シンプルな操作設計のため、はじめてのスタッフでも約3時間で施術プロトコル·効果説明·リテール提案までを習得できます。",
+    mobileBody: "操作・説明・提案方法を、短時間で共有します。"
+  },
+  {
+    step: "STEP 05",
+    title: "運用サポート",
+    body: "施術メニュー·価格設計·集客素材·物販トーク。導入後も売上が立つまで伴走します。",
+    mobileBody: "メニュー化・販促・物販まで、継続サポート。"
+  }
+];
+
+const supportItems = [
+  { num: "01", title: "メニュー構築サポート" },
+  { num: "02", title: "カウンセリング方法共有" },
+  { num: "03", title: "導入後のフォロー対応" },
+  { num: "04", title: "集客・販促アドバイス" }
+];
+
+const DeploymentJourney = () =>
+<>
+  <div className="px-9 pb-6">
+    <div className="text-center text-[12px] tracking-[0.32em] text-[#8B6F3F] font-semibold mb-4">ROADMAP</div>
+    <h2 className="font-display text-center text-[42px] leading-[1.08] tracking-tight">
+      お問い合わせから<br />メニュー導入まで最短○日
+    </h2>
+  </div>
+  <div className="px-[42px] pb-8">
+    <div className="block overflow-hidden rounded-[14px] group" data-reveal>
+      <video
+        autoPlay muted loop playsInline
+        className="w-full h-[370px] object-cover rounded-[14px] transition-transform duration-700 group-hover:scale-[1.03]"
+        src={window.__resources && window.__resources.section5Video} />
+    </div>
+  </div>
+  <div className="px-[78px] pb-10">
+    <p className="font-display text-center text-[28px] leading-[1.2] tracking-tight text-[#2A1F15]">
+      導入までの流れ
+    </p>
+  </div>
+  <div className="px-[42px] pb-12">
+    <div className="relative">
+      <div className="absolute left-[26px] top-2 bottom-2 w-px bg-[#8B6F3F]/25"></div>
+      <div data-reveal-stagger>
+      {processSteps.map((p, i) =>
+        <div key={i} className="relative flex items-start gap-5 pb-7 last:pb-0">
+          <div className="relative z-10 flex-shrink-0 w-[52px] h-[52px] rounded-full bg-[#F5EDD8] border-2 border-[#B76E79] flex items-center justify-center font-display text-[20px] text-[#B76E79]">
+            {String(i + 1).padStart(2, '0')}
+          </div>
+          <div className="pt-2.5">
+            <div className="text-[10px] tracking-[0.3em] text-[#8B6F3F] font-semibold mb-1">{p.step}</div>
+            <div className="font-display text-[22px] text-[#2A1F15] leading-[1.2] mb-2">{p.title}</div>
+            <p className="text-[14px] leading-[1.65] text-[#3D2E1F] pr-2 desktop-copy">{p.body}</p>
+            <p className="text-[14px] leading-[1.65] text-[#3D2E1F] pr-2 mobile-only">{p.mobileBody}</p>
+          </div>
+        </div>
+      )}
+      </div>
+    </div>
+  </div>
+  <div className="px-[42px] pb-8">
+    <div className="border-y border-[#B8985A]/25 py-7" data-reveal>
+      <div className="text-center mb-6">
+        <div className="text-[10px] tracking-[0.32em] text-[#B76E79] font-semibold mb-2">SUPPORT</div>
+        <div className="font-display text-[26px] leading-[1.25] text-[#2A1F15]">
+          初めての導入でも安心
+        </div>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8" data-reveal-stagger>
+        {supportItems.map((item, i) => (
+          <div key={i} className="border-t border-[#8B6F3F]/20 py-4">
+            <div className="text-[10px] tracking-[0.24em] text-[#B8985A] font-semibold mb-1">
+              SUPPORT {item.num}
+            </div>
+            <div className="text-[15px] leading-[1.45] text-[#2A1F15] font-semibold">
+              {item.title}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</>;
+
+
+// --- Press Strip ---
+const PressStrip = () =>
+<div className="bg-[#1A1214] py-4 px-6 text-center">
+  <p className="text-[12px] tracking-widest text-[#8B6F3F]">
+    日本全国 30+ サロン導入中  ·  韓国 500+ サロンで実績
+  </p>
+</div>;
+
+
+// --- FAQ ---
+const faqData = [
+  { q: "美容機器の導入が初めてでも大丈夫ですか？",
+    a: "はい。操作方法からメニュー構築までサポートいたします。導入後もご相談いただけますのでご安心ください。" },
+  { q: "施術経験が少ないスタッフでも扱えますか？",
+    a: "はい。操作がシンプルで再現性が高いため、スタッフによる技術差が出にくく、導入後すぐにメニュー化しやすいのが特徴です。" },
+  { q: "導入後すぐにメニュー化できますか？",
+    a: "はい。講習後はすぐにメニューとしてご活用いただけます。" },
+  { q: "どんなお悩みに対応できますか？",
+    a: <>1台で毛穴・美白・リフトアップの3つのアプローチが可能です。<br /><br />毛穴汚れや皮脂が気になる方から、透明感を求める方、ハリやフェイスラインが気になる方まで幅広く対応できるため、様々なお客様へご提案いただけます。</> },
+  { q: "導入後のサポートはありますか？",
+    a: "はい。操作方法やメニュー展開について継続的にサポートいたします。" },
+  { q: "なぜリピートにつながりやすいのですか？",
+    a: "肌の変化だけでなく、施術後に毛穴汚れや老廃物が目で見えて確認できるため、「こんなに汚れがあったんだ」とお客様自身が効果を実感しやすく、満足度向上につながります。" },
+  { q: "導入費用はどれくらいですか？",
+    a: "導入費用はプランによって異なります。サロン様に合ったプランをご提案しておりますので、まずはお気軽にご相談ください。" }
+];
+
+const FAQItem = ({ q, a, isOpen, onToggle }) =>
+<div className="border-b border-[#8B6F3F]/25">
+  <button onClick={onToggle} className="w-full flex items-start justify-between gap-4 text-left py-5 group">
+    <span className="text-[16px] font-medium text-[#2A1F15] group-hover:text-[#B76E79] transition-colors leading-[1.45]">
+      {q}
+    </span>
+    <span className="flex-shrink-0 mt-1 w-6 h-6 rounded-full border border-[#8B6F3F]/35 flex items-center justify-center text-[#B76E79] transition-transform duration-300"
+      style={{ transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}>
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <path d="M6 1.5v9M1.5 6h9" />
+      </svg>
+    </span>
+  </button>
+  <div className="overflow-hidden transition-[max-height,opacity] duration-300 ease-out"
+       style={{ maxHeight: isOpen ? '600px' : '0px', opacity: isOpen ? 1 : 0 }}>
+    <p className="text-[14px] text-[#3D2E1F] leading-[1.7] pb-5 pr-10">
+      {a}
+    </p>
+  </div>
+</div>;
+
+const FAQ = () => {
+  const [openIdx, setOpenIdx] = useState(() =>
+    window.matchMedia("(max-width: 640px)").matches ? -1 : 0
+  );
+  return (
+    <>
+      <div className="px-9 pb-6">
+        <div className="text-center text-[12px] tracking-[0.32em] text-[#8B6F3F] font-semibold mb-4">FAQ</div>
+        <h2 className="font-display text-center text-[42px] leading-[1.08] tracking-tight">
+          よくあるご質問
+        </h2>
+      </div>
+      <div className="px-[42px] pb-10">
+        {faqData.map((item, i) =>
+          <FAQItem
+            key={i}
+            q={item.q}
+            a={item.a}
+            isOpen={openIdx === i}
+            onToggle={() => setOpenIdx(openIdx === i ? -1 : i)} />
+        )}
+      </div>
+    </>
+  );
+};
+
+
+// --- LimeCTA ---
+const finalHighlights = [
+  { value: "500+", label: "韓国500店舗以上導入" },
+  { value: "7", label: "特許技術7件取得" },
+  { value: "VISIBLE", label: "毛穴汚れが目に見える" },
+  { value: "REAL", label: "その場で変化を実感" }
+];
+
+const LimeCTA = () =>
+<div className="px-14 pb-12">
+  <div className="relative overflow-hidden bg-[#2A1F15] rounded-[14px] px-8 py-12 text-center" data-reveal>
+    <div className="absolute inset-x-8 top-0 h-px bg-[#B8985A]/45"></div>
+    <div className="text-[11px] tracking-[0.34em] text-[#B8985A] font-semibold mb-5">WHY ESV10</div>
+    <h2 className="font-display text-[#F5EDD8] text-[38px] leading-[1.12] tracking-tight mb-8">
+      韓国で選ばれる肌管理を、<br />日本のサロンへ。
+    </h2>
+
+    <div className="final-highlights-grid grid grid-cols-2 border-y border-[#B8985A]/25 mb-8" data-reveal-stagger>
+      {finalHighlights.map((item, i) => (
+        <div key={i} className={
+          "final-highlight-item " +
+          "py-5 px-3 " +
+          (i % 2 === 0 ? "border-r border-[#B8985A]/20 " : "") +
+          (i < 2 ? "border-b border-[#B8985A]/20 " : "")
+        }>
+          <div className="font-display text-[30px] leading-none text-[#F5EDD8] mb-2">
+            {item.value}
+          </div>
+          <div className="text-[11px] leading-[1.45] tracking-[0.08em] text-[#B8985A]">
+            {item.label}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <ResponsiveCopy
+      className="text-[#F5EDD8]/90 text-[14px] leading-[1.8] mb-5"
+      desktop="ESv10は、結果を重視するサロン様に選ばれている韓国発の美容機器です。"
+      mobile="結果を重視するサロン様へ。韓国発の美容機器ESv10。"
+    />
+    <ResponsiveCopy
+      className="text-[#B8985A] text-[13px] leading-[1.8] mb-8"
+      desktop={<>まずは無料説明会にて、<br />機器の特徴や導入方法をご案内しております。<br />お気軽にご相談ください。</>}
+      mobile="まずは無料説明会で、特徴と導入方法をご案内します。"
+    />
+    <div className="flex justify-center">
+      <PrimaryButton label="無料説明会はこちら" />
+    </div>
+  </div>
+</div>;
+
+
+// --- Footer ---
+const Footer = () => {
+  const socials = [
+    { IconCmp: Line, href: CONTACT_URL, label: "お問い合わせ" },
+    { IconCmp: Instagram, href: INSTAGRAM_URL, label: "Instagram" }
+  ];
+  return (
+    <footer className="bg-[#EFE5CC] text-[#2A1F15] pt-12 px-10 text-center border-t border-[#8B6F3F]/20">
+      <div className="pb-8 flex justify-center">
+        <a href={HOME_URL} className="text-[30px] font-bold tracking-tight text-[#2A1F15] hover:text-[#B76E79] transition-colors">
+          ESNAH
+        </a>
+      </div>
+      <p className="text-[12px] text-[#5C4A3A] leading-[1.6] pb-8">
+        ESv10はESNAHが日本国内代理店として、<br />正規輸入·販売·運用支援を行っております。
+      </p>
+      <div className="flex justify-center pb-8">
+        <div className="h-px w-24 bg-[#8B6F3F]/30"></div>
+      </div>
+      <div className="flex justify-center gap-5 pb-5">
+        {socials.map(({ IconCmp, href, label }, i) =>
+          <a key={i} href={href} onClick={href === CONTACT_URL ? openLineContact : undefined} aria-label={label} className="w-10 h-10 rounded-full border border-[#8B6F3F]/35 flex items-center justify-center text-[#2A1F15] hover:bg-[#2A1F15] hover:text-[#F5EDD8] hover:border-[#2A1F15] transition-colors">
+            <IconCmp className="w-[18px] h-[18px]" />
+          </a>
+        )}
+      </div>
+      <div className="text-[12px] pb-3 text-[#2A1F15]">
+        <a href={CONTACT_URL} onClick={openLineContact} className="hover:underline">お問い合わせ</a>
+      </div>
+      <p className="text-[10px] text-[#5C4A3A] pb-2 leading-[1.6]">
+        KC認証取得 / Adenosine配合 韓国食薬庁機能性化粧品
+      </p>
+      <a href={HOME_URL} className="text-[12px] text-[#5C4A3A] hover:text-[#2A1F15] inline-block">
+        ©2026 ESNAH
+      </a>
+      <div className="pb-10"></div>
+    </footer>
+  );
+};
+
+
+// --- App ---
+const App = () =>
+<div className="min-h-screen py-10 px-4 font-sans relative">
+  <div className="max-w-[640px] mx-auto shadow-2xl overflow-visible ring-1 ring-[#8B6F3F]/25 relative z-10">
+    <div className="bg-[#F5EDD8] text-[#2A1F15]">
+      <Hero />
+      <Intro />
+      <Divider />
+      <SolutionOverview />
+      <HomeCareLineup />
+      <Transform />
+      <Features />
+      <Divider />
+      <Results />
+      <Stats />
+      <Divider />
+      <BusinessModel />
+      <MidCTA />
+      <DeploymentJourney />
+      <FAQ />
+      <Divider />
+      <LimeCTA />
+    </div>
+    <PressStrip />
+    <Footer />
+  </div>
+</div>;
+
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  const targets = [];
+  document.querySelectorAll('h2, [data-reveal]').forEach(el => targets.push(el));
+  document.querySelectorAll('[data-reveal-stagger]').forEach(parent => {
+    Array.from(parent.children).forEach((c, i) => {
+      c.style.transitionDelay = (i * 80) + 'ms';
+      targets.push(c);
+    });
+  });
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  targets.forEach(t => io.observe(t));
+}));
+</script>
+</body>
+</html>
