@@ -23,6 +23,7 @@
       --brand-brown-soft: #5C4A3A;
       --brand-gold: #B8985A;
       --brand-gold-deep: #8B6F3F;
+      --brand-rose: #B76E79;
     }
     body {
       font-family: var(--font-body);
@@ -185,6 +186,230 @@
       background: #B76E79;
       box-shadow: 0 0 0 5px rgba(183, 110, 121, 0.1);
     }
+    .pillars-editorial {
+      padding: 0 18px 54px;
+      background: linear-gradient(180deg, #F9F2DF 0%, var(--brand-cream) 48%, #F6EEDB 100%);
+      overflow: hidden;
+    }
+    .pillars-visual-head {
+      position: relative;
+      min-height: 404px;
+      padding-top: 28px;
+      overflow: hidden;
+    }
+    .pillars-photo {
+      position: relative;
+      height: 252px;
+      border-radius: 0 0 38px 38px;
+      overflow: hidden;
+      background: #E6DFD3;
+      box-shadow: 0 28px 70px rgba(42, 31, 21, 0.16);
+    }
+    .pillars-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(42,31,21,0.06) 0%, rgba(245,237,216,0) 42%, rgba(245,237,216,0.42) 100%),
+        linear-gradient(90deg, rgba(245,237,216,0.18), rgba(245,237,216,0) 38%, rgba(42,31,21,0.08));
+    }
+    .pillars-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 54% 40%;
+      display: block;
+      transform: scale(1.08);
+    }
+    .pillars-title-card {
+      position: relative;
+      width: calc(100% - 32px);
+      margin: -52px auto 0;
+      padding: 26px 20px 30px;
+      border-radius: 30px 30px 34px 34px;
+      background: rgba(255, 253, 247, 0.92);
+      box-shadow: 0 22px 54px rgba(42, 31, 21, 0.11);
+      text-align: center;
+    }
+    .pillars-title-card::before {
+      content: "";
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      width: 72px;
+      height: 24px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: rgba(255, 253, 247, 0.92);
+    }
+    .pillars-eyebrow {
+      margin: 0 0 13px;
+      color: var(--brand-gold-deep);
+      font-family: var(--font-latin), var(--font-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+    }
+    .pillars-heading {
+      margin: 0;
+      color: var(--brand-brown);
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+      font-size: 36px;
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: 0.018em;
+    }
+    .pillars-lead {
+      margin: 16px 0 0;
+      color: var(--brand-brown-soft);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.75;
+    }
+    .pillars-flow {
+      position: relative;
+      display: grid;
+      gap: 18px;
+      margin-top: 20px;
+      padding: 0 0 10px;
+    }
+    .pillar-reason {
+      position: relative;
+      min-height: 198px;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      align-items: stretch;
+    }
+    .pillar-reason:nth-child(even) {
+      grid-template-columns: 1fr 34px;
+    }
+    .pillar-rail {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand-brown);
+      font-family: var(--font-latin), var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+    .pillar-rail b {
+      display: inline-flex;
+      margin-top: 9px;
+      color: var(--brand-rose);
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0;
+      writing-mode: horizontal-tb;
+    }
+    .pillar-reason:nth-child(even) .pillar-rail {
+      order: 2;
+    }
+    .pillar-panel {
+      position: relative;
+      padding: 26px 24px 25px;
+      border-radius: 32px;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(255,253,247,0.82), rgba(235,222,197,0.86));
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,0.5),
+        0 18px 42px rgba(42,31,21,0.065);
+    }
+    .pillar-reason:nth-child(odd) .pillar-panel {
+      border-top-left-radius: 52px;
+      border-bottom-right-radius: 52px;
+    }
+    .pillar-reason:nth-child(even) .pillar-panel {
+      order: 1;
+      border-top-right-radius: 52px;
+      border-bottom-left-radius: 52px;
+    }
+    .pillar-panel::before {
+      content: attr(data-no);
+      position: absolute;
+      right: 18px;
+      top: 12px;
+      color: rgba(183, 110, 121, 0.10);
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+      font-size: 84px;
+      line-height: 1;
+      font-weight: 600;
+    }
+    .pillar-reason:nth-child(even) .pillar-panel::before {
+      right: auto;
+      left: 18px;
+    }
+    .pillar-approach {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      max-width: 100%;
+      margin-bottom: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 253, 247, 0.86);
+      color: var(--brand-gold-deep);
+      font-family: var(--font-latin), var(--font-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      white-space: nowrap;
+    }
+    .pillar-approach i {
+      width: 0;
+      height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 7px solid var(--brand-rose);
+    }
+    .pillar-title {
+      position: relative;
+      margin: 0 0 13px;
+      color: var(--brand-brown);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: 0.005em;
+    }
+    .pillar-body {
+      position: relative;
+      margin: 0;
+      color: var(--brand-brown-soft);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.84;
+    }
+    .pillar-chips {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 17px;
+    }
+    .pillar-chips span {
+      padding: 6px 10px 7px;
+      border-radius: 999px;
+      background: rgba(139, 111, 63, 0.88);
+      color: var(--brand-cream-light);
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .pillars-closing {
+      margin: 24px 6px 0;
+      padding: 24px 10px 0;
+      border-top: 1px solid rgba(139, 111, 63, 0.18);
+      text-align: center;
+      color: var(--brand-brown);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.72;
+    }
     .pain-visual-shell {
       position: relative;
       max-width: 760px;
@@ -251,25 +476,16 @@
     }
     .pain-visual-illustration {
       display: block;
-      width: min(400px, 92%);
-      height: 255px;
-      margin: 2px auto 24px;
+      width: min(460px, 92%);
+      margin: 0 auto 22px;
       position: relative;
     }
-    .pain-visual-figure {
-      position: absolute;
+    .pain-visual-image {
       display: block;
-      width: 60%;
+      width: 100%;
       height: auto;
       object-fit: contain;
-    }
-    .pain-visual-figure-left {
-      left: 0;
-      top: 0;
-    }
-    .pain-visual-figure-right {
-      right: 0;
-      top: 34px;
+      mix-blend-mode: multiply;
     }
     .pain-check-list {
       max-width: 560px;
@@ -862,20 +1078,8 @@
         font-size: 24px;
       }
       .pain-visual-illustration {
-        width: min(84vw, 332px);
-        height: 224px;
-        margin-bottom: 22px;
-      }
-      .pain-visual-figure {
-        width: 61%;
-      }
-      .pain-visual-figure-left {
-        left: -1px;
-        top: 0;
-      }
-      .pain-visual-figure-right {
-        right: -1px;
-        top: 32px;
+        width: min(88vw, 338px);
+        margin-bottom: 20px;
       }
       .pain-check-list {
         gap: 13px;
@@ -1333,17 +1537,10 @@ const ResponsiveCopy = ({ desktop, mobile, className = "", style }) =>
 const PainIllustration = () =>
 <div className="pain-visual-illustration" role="img" aria-label="サロン集客に悩む女性オーナーのイラスト">
   <img
-    className="pain-visual-figure pain-visual-figure-left"
-    src="./assets/images/pain-illustration-left.png"
-    width="686"
-    height="792"
-    alt=""
-    loading="lazy" />
-  <img
-    className="pain-visual-figure pain-visual-figure-right"
-    src="./assets/images/pain-illustration-right.png"
-    width="720"
-    height="795"
+    className="pain-visual-image"
+    src="./assets/images/pain-illustration-alpha-style.webp"
+    width="1100"
+    height="825"
     alt=""
     loading="lazy" />
 </div>;
@@ -1995,51 +2192,76 @@ const Transform = () => {
 const features = [
   {
     tag: "01",
+    approach: "VISIBLE",
     title: "お客様自身が「見える結果」を体感",
     body: "施術後、デバイス上に毛穴の老廃物が目で見て抽出されます。「効果を実感する」体験そのものが、初回からのリピートを生みます。",
-    mobileBody: "施術後にその場で見えるから、納得感につながります。"
+    mobileBody: "施術後にその場で見えるから、納得感につながります。効果実感を言葉ではなく体験として残せます。",
+    chips: ["体感", "納得感", "リピート"]
   },
   {
     tag: "02",
+    approach: "HOME CARE",
     title: "ホームケア提案につながる導線",
     body: "施術で終わらせず、専用化粧品を使ったホームケアまで自然にご案内しやすい設計です。",
-    mobileBody: "施術後の流れで、ホームケアまで提案しやすい設計です。"
+    mobileBody: "施術で終わらせず、専用化粧品を使ったホームケアまで自然にご案内しやすい設計です。",
+    chips: ["物販", "提案", "導線"]
   },
   {
     tag: "03",
+    approach: "4 FUNCTIONS",
     title: "1台4機能の統合デバイス",
     body: "LED3波長·加温·振動·マイクロカレント。複合的な施術メニューを1台で構築できます。",
-    mobileBody: "4つの機能を1台に。新メニュー化しやすい構成です。"
+    mobileBody: "LED3波長・加温・振動・マイクロカレント。複合的な施術メニューを1台で構築できます。",
+    chips: ["LED", "温熱", "振動", "微弱電流"]
   },
   {
     tag: "04",
+    approach: "K-BEAUTY",
     title: "美容大国・韓国で培われた実績",
     body: "韓国・台湾で500店舗以上の導入実績が公開されているESv10。サロン現場での体験価値を重視して広がってきた、韓国発の毛穴ケアデバイスです。",
-    mobileBody: "韓国・台湾で500店舗以上導入。韓国発の毛穴ケアデバイスです。"
+    mobileBody: "韓国・台湾で500店舗以上導入。サロン現場での体験価値を重視して広がってきた、韓国発の毛穴ケアデバイスです。",
+    chips: ["韓国発", "実績", "毛穴ケア"]
   }
 ];
 
 const Features = () =>
-<>
-  <div className="px-9 pb-8">
-    <div className="text-center text-[12px] tracking-[0.32em] text-[#8B6F3F] font-semibold mb-4">FOUR PILLARS</div>
-    <h2 className="font-display text-center text-[46px] leading-[1.05] tracking-tight">
-      ESv10が選ばれる、<br />4つの理由。
-    </h2>
-  </div>
-  <div className="px-[42px] pb-12">
-    <div className="grid grid-cols-2 gap-3" data-reveal-stagger>
-      {features.map((f, i) =>
-        <div key={i} className="bg-[#EFE5CC] rounded-[14px] p-6 border border-[#8B6F3F]/15">
-          <div className="font-display text-[28px] text-[#B76E79] leading-none mb-4">{f.tag}</div>
-          <div className="font-semibold text-[15px] text-[#2A1F15] mb-2 leading-[1.35]">{f.title}</div>
-          <p className="text-[13px] leading-[1.6] text-[#5C4A3A] desktop-copy">{f.body}</p>
-          <p className="text-[13px] leading-[1.6] text-[#5C4A3A] mobile-only">{f.mobileBody}</p>
-        </div>
-      )}
+<section className="pillars-editorial">
+  <div className="pillars-visual-head">
+    <div className="pillars-photo">
+      <img src="assets/images/four-pillars-model.jpg" alt="" loading="lazy" />
+    </div>
+    <div className="pillars-title-card">
+      <p className="pillars-eyebrow">FOUR PILLARS</p>
+      <h2 className="pillars-heading">
+        ESv10が選ばれる、<br />4つの理由。
+      </h2>
+      <p className="pillars-lead">
+        見える体験から、ホームケア提案、導入後の運用まで。サロンの売上導線をつくるための4つの強み。
+      </p>
     </div>
   </div>
-</>;
+
+  <div className="pillars-flow" data-reveal-stagger>
+    {features.map((f) =>
+      <article key={f.tag} className="pillar-reason">
+        <div className="pillar-rail">REASON <b>{f.tag}</b></div>
+        <div className="pillar-panel" data-no={f.tag}>
+          <div className="pillar-approach">APPROACH <i aria-hidden="true" /> {f.approach}</div>
+          <h3 className="pillar-title">{f.title}</h3>
+          <p className="pillar-body desktop-copy">{f.body}</p>
+          <p className="pillar-body mobile-only">{f.mobileBody}</p>
+          <div className="pillar-chips">
+            {f.chips.map((chip) => <span key={chip}>{chip}</span>)}
+          </div>
+        </div>
+      </article>
+    )}
+  </div>
+
+  <div className="pillars-closing">
+    見える体験から、<br />ホームケア提案・リピートへ。
+  </div>
+</section>;
 
 
 const beforeAfterCases = [
