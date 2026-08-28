@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">Salon owner with care heart</title>
+  <desc id="desc">Line illustration of a woman with a care heart symbol in ESv10 brand colors.</desc>
+  <defs>
+    <linearGradient id="bg" x1="20" y1="16" x2="140" y2="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFDF7"/>
+      <stop offset="0.58" stop-color="#F5EDD8"/>
+      <stop offset="1" stop-color="#E8D8B7"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="58" y1="96" x2="108" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D7B269"/>
+      <stop offset="1" stop-color="#B76E79"/>
+    </linearGradient>
+  </defs>
+  <circle cx="80" cy="80" r="75" fill="url(#bg)"/>
+  <circle cx="80" cy="80" r="72" fill="none" stroke="#B8985A" stroke-opacity=".22" stroke-width="2"/>
+  <path d="M43 129c8-24 21-36 37-36s29 12 37 36" fill="#FFFDF7" stroke="#2A1F15" stroke-width="3" stroke-linecap="round"/>
+  <path d="M54 69c1-22 15-36 34-36 17 0 29 13 29 34" fill="none" stroke="#2A1F15" stroke-width="3" stroke-linecap="round"/>
+  <path d="M56 69c6-16 21-22 38-23 1 10 9 16 20 20" fill="none" stroke="#2A1F15" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="82" cy="75" r="26" fill="#FFFDF7" stroke="#2A1F15" stroke-width="3"/>
+  <path d="M73 77h.2M91 77h.2" stroke="#2A1F15" stroke-width="4" stroke-linecap="round"/>
+  <path d="M76 90c5 4 12 4 17 0" fill="none" stroke="#2A1F15" stroke-width="3" stroke-linecap="round"/>
+  <path d="M83 126s-23-13-23-32c0-9 12-15 23-4 11-11 23-5 23 4 0 19-23 32-23 32Z" fill="url(#heart)" stroke="#2A1F15" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M34 104c12 16 28 25 46 26M126 104c-11 16-27 25-46 26" fill="none" stroke="#2A1F15" stroke-width="3" stroke-linecap="round"/>
+  <path d="M36 50h12m-6-6v12M124 42h10m-5-5v10" stroke="#B76E79" stroke-width="3" stroke-linecap="round"/>
+</svg>

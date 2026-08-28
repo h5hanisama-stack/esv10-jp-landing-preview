@@ -6,7 +6,7 @@
   <title>ESv10 ランディングページ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600;700;900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
@@ -14,7 +14,8 @@
   <style>
     :root {
       --font-display: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'YuGothic', 'Meiryo', sans-serif;
-      --font-body: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'YuGothic', 'Meiryo', sans-serif;
+      --font-serif: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+      --font-body: 'Noto Sans JP', 'Noto Sans KR', 'Hiragino Sans', 'Yu Gothic', 'YuGothic', 'Meiryo', sans-serif;
       --font-latin: 'Poppins', 'Noto Sans', sans-serif;
       --brand-cream: #F5EDD8;
       --brand-cream-soft: #F1EAD8;
@@ -23,6 +24,59 @@
       --brand-brown-soft: #5C4A3A;
       --brand-gold: #B8985A;
       --brand-gold-deep: #8B6F3F;
+      --brand-champagne-light: #FFE9B9;
+      --brand-rose-light: #E3A1AA;
+      --brand-rose-deep: #98535F;
+      --before-after-media-ratio: 1280 / 821;
+      --before-after-label-inset: 2.25cqw;
+      --before-after-label-size: 3.45cqw;
+      --before-after-label-color: rgba(255, 255, 255, 0.94);
+      --brand-rose: #B76E79;
+      --space-2: 8px;
+      --space-4: 16px;
+      --shadow-speech-soft: 0 14px 30px rgba(61, 46, 31, 0.045);
+      --before-after-track-gap: 14px;
+      --before-after-track-padding-bottom: 10px;
+      --before-after-slide-radius: 16px;
+      --before-after-slide-surface: #F8F1DF;
+      --before-after-slide-border: rgba(139, 111, 63, 0.16);
+      --before-after-slide-shadow: 0 18px 38px rgba(61, 46, 31, 0.1);
+      --before-after-caption-gap: 12px;
+      --before-after-caption-padding: 14px 16px 16px;
+      --before-after-control-size: 40px;
+      --before-after-control-radius: 999px;
+      --before-after-control-offset: 12px;
+      --before-after-control-foreground: var(--brand-cream);
+      --before-after-control-surface: rgba(42, 31, 21, 0.58);
+      --before-after-control-border: rgba(245, 237, 216, 0.3);
+      --before-after-control-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 22px rgba(42, 31, 21, 0.18);
+      --before-after-control-backdrop: blur(9px) saturate(1.25);
+      --before-after-dot-gap: 7px;
+      --before-after-dot-size: 6px;
+      --before-after-dot-active-width: 22px;
+      --before-after-dot-offset: 12px;
+      --before-after-dot-color: rgba(184, 152, 90, 0.34);
+      --before-after-dot-active-color: var(--brand-rose);
+      --before-after-case-index-size: 10px;
+      --before-after-case-index-tracking: 0.28em;
+      --before-after-case-count-size: 12px;
+      --document-library-max-width: 724px;
+      --document-library-padding: 28px 42px 40px;
+      --document-library-shadow: 0 22px 48px rgba(61, 46, 31, 0.14);
+      --asia-network-max-width: 724px;
+      --asia-network-padding: 28px 42px 40px;
+      --asia-network-point-duration: 2.25s;
+      --asia-network-route-sheen-duration: 2.6s;
+      --asia-network-motion-gold: #E1BC70;
+      --asia-network-motion-rose: #DA8C9B;
+      --asia-network-motion-highlight: #FFE7B0;
+      --asia-network-motion-glow: rgba(215, 178, 105, 0.9);
+      --asia-network-motion-rose-glow: rgba(183, 110, 121, 0.72);
+      --final-experience-max-width: 760px;
+      --final-experience-video-radius: 18px;
+      --final-experience-button-height: 88px;
+      --final-experience-button-shadow: 0 18px 34px rgba(152, 83, 95, 0.26), 0 6px 16px rgba(61, 46, 31, 0.12);
+      --final-experience-border-orbit-duration: 3.8s;
     }
     body {
       font-family: var(--font-body);
@@ -185,6 +239,127 @@
       background: #B76E79;
       box-shadow: 0 0 0 5px rgba(183, 110, 121, 0.1);
     }
+    .home-care-award-head {
+      position: relative;
+      max-width: 660px;
+      min-height: 132px;
+      margin: 0 auto 18px;
+      padding: 4px 76px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      isolation: isolate;
+    }
+    .home-care-award-copy {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 420px);
+      margin: 0 auto;
+    }
+    .home-care-laurel {
+      position: absolute;
+      top: 52%;
+      z-index: 0;
+      width: clamp(62px, 8.6vw, 78px);
+      height: auto;
+      opacity: 0.5;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(139, 111, 63, 0.08));
+    }
+    .home-care-laurel-left {
+      left: 18px;
+      transform: translateY(-50%) rotate(-5deg);
+      transform-origin: center;
+    }
+    .home-care-laurel-right {
+      right: 18px;
+      transform: translateY(-50%) scaleX(-1) rotate(-5deg);
+      transform-origin: center;
+    }
+    .tech-award-head {
+      position: relative;
+      max-width: 620px;
+      min-height: 126px;
+      margin: 0 auto 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      isolation: isolate;
+    }
+    .tech-award-copy {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 440px);
+      margin: 0 auto;
+    }
+    .tech-laurel {
+      position: absolute;
+      top: 54%;
+      z-index: 0;
+      width: clamp(54px, 7.8vw, 72px);
+      height: auto;
+      opacity: 0.42;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(139, 111, 63, 0.07));
+    }
+    .tech-laurel-left {
+      left: 8px;
+      transform: translateY(-50%) rotate(-5deg);
+      transform-origin: center;
+    }
+    .tech-laurel-right {
+      right: 8px;
+      transform: translateY(-50%) scaleX(-1) rotate(-5deg);
+      transform-origin: center;
+    }
+    .result-award-head {
+      position: relative;
+      max-width: 650px;
+      min-height: 258px;
+      margin: 0 auto;
+      padding: 20px 92px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      isolation: isolate;
+    }
+    .result-award-copy {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 520px);
+      margin: 0 auto;
+      text-align: center;
+    }
+    .result-title-line {
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .result-title-line:first-child {
+      transform: translateX(4px);
+    }
+    .result-award-subcopy {
+      margin-top: 38px;
+    }
+    .result-laurel {
+      position: absolute;
+      top: 43%;
+      z-index: 0;
+      width: clamp(66px, 10vw, 90px);
+      height: auto;
+      opacity: 0.46;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 16px rgba(139, 111, 63, 0.08));
+    }
+    .result-laurel-left {
+      left: 44px;
+      transform: translateY(-50%) rotate(-6deg);
+      transform-origin: center;
+    }
+    .result-laurel-right {
+      right: 64px;
+      transform: translateY(-50%) scaleX(-1) rotate(6deg);
+      transform-origin: center;
+    }
     .pain-visual-shell {
       position: relative;
       max-width: 760px;
@@ -192,23 +367,20 @@
       overflow: hidden;
       border-radius: 0;
       border: 0;
-      background:
-        radial-gradient(circle at 16% 34%, rgba(184, 152, 90, 0.08), transparent 30%),
-        radial-gradient(circle at 82% 30%, rgba(183, 110, 121, 0.06), transparent 31%),
-        linear-gradient(180deg, var(--brand-cream) 0%, var(--brand-cream-soft) 100%);
-      padding: 38px 30px 34px;
+      background: var(--brand-cream);
+      padding: 36px 30px 34px;
       box-shadow: none;
     }
     .pain-speech {
       position: relative;
       box-sizing: border-box;
       width: min(430px, 86%);
-      margin: 0 auto 26px;
+      margin: 0 auto 24px;
       border-radius: 6px;
       background: rgba(255, 253, 247, 0.92);
       border: 0;
-      box-shadow: 0 14px 30px rgba(61, 46, 31, 0.045);
-      padding: 22px 24px 25px;
+      box-shadow: 0 12px 28px rgba(61, 46, 31, 0.04);
+      padding: 21px 24px 24px;
       text-align: center;
       font-family: var(--font-body);
     }
@@ -225,7 +397,7 @@
     }
     .pain-speech-sub {
       display: block;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
       color: var(--brand-brown);
       font-size: 16px;
       line-height: 1;
@@ -235,41 +407,32 @@
     .pain-speech-main {
       display: block;
       color: var(--brand-gold-deep);
-      font-size: clamp(31px, 4.2vw, 42px);
-      line-height: 1.02;
+      font-size: clamp(29px, 3.8vw, 38px);
+      line-height: 1.08;
       font-weight: 500;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
     }
     .pain-speech-tail {
       display: block;
-      margin-top: 7px;
+      margin-top: 6px;
       color: var(--brand-brown);
-      font-size: clamp(23px, 3vw, 31px);
-      line-height: 1.12;
+      font-size: clamp(22px, 2.7vw, 28px);
+      line-height: 1.2;
       font-weight: 500;
-      letter-spacing: 0.035em;
+      letter-spacing: 0.02em;
     }
     .pain-visual-illustration {
       display: block;
-      width: min(400px, 92%);
-      height: 255px;
-      margin: 2px auto 24px;
+      width: min(380px, 86%);
+      margin: 0 auto 25px;
       position: relative;
     }
-    .pain-visual-figure {
-      position: absolute;
+    .pain-visual-image {
       display: block;
-      width: 60%;
+      width: 100%;
       height: auto;
       object-fit: contain;
-    }
-    .pain-visual-figure-left {
-      left: 0;
-      top: 0;
-    }
-    .pain-visual-figure-right {
-      right: 0;
-      top: 34px;
+      filter: drop-shadow(0 12px 24px rgba(61, 46, 31, 0.04));
     }
     .pain-check-list {
       max-width: 560px;
@@ -284,10 +447,10 @@
       gap: 9px;
       color: var(--brand-brown);
       font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.62;
+      font-size: 15px;
+      line-height: 1.55;
       font-weight: 500;
-      letter-spacing: 0.01em;
+      letter-spacing: 0;
     }
     .pain-check-icon {
       display: inline-flex;
@@ -307,344 +470,569 @@
     }
     .pain-check-text {
       display: block;
-      width: fit-content;
+      width: 100%;
       max-width: 100%;
-      padding-bottom: 5px;
+      padding: 0 0 9px;
       border-bottom: 1px solid rgba(139, 111, 63, 0.22);
     }
     .pain-check-lead {
+      display: block;
       color: var(--brand-gold-deep);
       font-weight: 600;
     }
     .pain-check-body {
+      display: block;
+      margin-top: 2px;
       color: var(--brand-brown);
       font-weight: 500;
     }
     .pain-solution-link {
       max-width: 520px;
-      margin: 28px auto 0;
+      margin: 46px auto 0;
+      padding-bottom: 34px;
       display: grid;
       justify-items: center;
-      gap: 11px;
+      gap: 0;
       color: var(--brand-brown-soft);
       font-weight: 600;
     }
-    .pain-solution-line {
+    .pain-solution-axis {
+      position: relative;
       width: 1px;
-      height: 38px;
-      background: rgba(139, 111, 63, 0.34);
+      display: block;
+      background: rgba(99, 88, 71, 0.58);
+    }
+    .pain-solution-axis--top {
+      height: 44px;
+      margin-bottom: 10px;
+    }
+    .pain-solution-axis--middle {
+      height: 28px;
+      margin: 9px 0 6px;
+    }
+    .pain-solution-axis--lower {
+      height: 28px;
+      margin: 7px 0 4px;
+    }
+    .pain-solution-axis--arrow {
+      height: 40px;
+      margin-top: 10px;
+    }
+    .pain-solution-axis--arrow::before,
+    .pain-solution-axis--arrow::after {
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      width: 18px;
+      height: 1px;
+      background: rgba(99, 88, 71, 0.58);
+      content: "";
+    }
+    .pain-solution-axis--arrow::before {
+      transform: translateX(-100%) rotate(48deg);
+      transform-origin: right center;
+    }
+    .pain-solution-axis--arrow::after {
+      transform: rotate(-48deg);
+      transform-origin: left center;
     }
     .pain-solution-copy {
+      width: min(9.4em, 100%);
+      margin: 0;
       text-align: center;
       color: var(--brand-brown);
-      font-size: clamp(20px, 2.8vw, 28px);
-      line-height: 1.36;
+      font-size: clamp(24px, 3.2vw, 32px);
+      line-height: 1.18;
       font-weight: 500;
-      letter-spacing: 0.02em;
-    }
-    .pain-solution-copy strong {
-      color: var(--brand-gold-deep);
-      font-weight: 700;
-    }
-    .tech-cinematic-section {
-      position: relative;
-      width: 100vw;
-      max-width: 100vw;
-      min-height: 680dvh;
-      margin-left: calc(50% - 50vw);
-      --tech-progress: 0;
-      --tech-local-progress: 0;
-      --tech-copy-opacity: 1;
-      --tech-copy-y: 0px;
-      color: #2A1F15;
-      background: #1F1712;
-      isolation: isolate;
-    }
-    .tech-cinematic-section::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background: linear-gradient(180deg, #1F1712, #3D2E1F 46%, #1F1712);
-    }
-    .tech-cinematic-sticky {
-      position: sticky;
-      top: 0;
-      min-height: 100dvh;
-      overflow: clip;
-      background: #1F1712;
-    }
-    .tech-cinematic-layout {
-      position: relative;
-      width: 100%;
-      min-height: 100dvh;
-      margin: 0;
-      padding: 0;
-    }
-    .tech-cinematic-media {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      min-height: 0;
-      overflow: hidden;
-      border-radius: 0;
-      background: #1F1712;
-      transform: scale(1.04);
-      transform-origin: center center;
-      will-change: transform;
-    }
-    .tech-cinematic-media::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(90deg, rgba(31, 23, 18, 0.62) 0%, rgba(31, 23, 18, 0.06) 24%, rgba(31, 23, 18, 0.06) 76%, rgba(31, 23, 18, 0.62) 100%),
-        linear-gradient(180deg, rgba(31, 23, 18, 0.56) 0%, rgba(31, 23, 18, 0.02) 26%, rgba(31, 23, 18, 0.02) 68%, rgba(31, 23, 18, 0.64) 100%);
-    }
-    .tech-cinematic-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      background: #1F1712;
-    }
-    .tech-cinematic-copy-stack {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      width: 100%;
-      min-height: 0;
-      pointer-events: none;
-    }
-    .tech-cinematic-copy {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transform: translate3d(0, 28px, 0);
-      pointer-events: none;
-      transition:
-        opacity 90ms linear,
-        transform 90ms linear;
-      will-change: opacity, transform;
-    }
-    .tech-cinematic-copy.is-active {
-      opacity: var(--tech-copy-opacity);
-      transform: translate3d(0, var(--tech-copy-y), 0);
-    }
-    .tech-cinematic-copy-inner {
-      position: absolute;
-      width: min(40vw, 540px);
-      padding: 0;
-      border: 0;
-      background: transparent;
-      box-shadow: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-    }
-    .tech-cinematic-copy-inner::before {
-      content: "";
-      position: absolute;
-      inset: -24px -28px;
-      z-index: -1;
-      border-radius: 34px;
-      background: radial-gradient(ellipse at center, rgba(31, 23, 18, 0.62), rgba(31, 23, 18, 0.28) 48%, rgba(31, 23, 18, 0) 78%);
-      filter: blur(14px);
-      opacity: 0.78;
-    }
-    .tech-cinematic-copy:nth-child(1) .tech-cinematic-copy-inner {
-      left: clamp(34px, 8vw, 120px);
-      top: clamp(86px, 16vh, 160px);
-    }
-    .tech-cinematic-copy:nth-child(2) .tech-cinematic-copy-inner {
-      right: clamp(34px, 8vw, 122px);
-      top: clamp(92px, 18vh, 178px);
-    }
-    .tech-cinematic-copy:nth-child(3) .tech-cinematic-copy-inner {
-      left: clamp(34px, 9vw, 136px);
-      top: clamp(96px, 18vh, 176px);
-    }
-    .tech-cinematic-copy:nth-child(4) .tech-cinematic-copy-inner {
-      right: clamp(34px, 8vw, 124px);
-      bottom: clamp(86px, 15vh, 150px);
-    }
-    .tech-cinematic-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 15px;
-      color: #B76E79;
-      font-size: 10px;
-      line-height: 1;
-      font-weight: 700;
-      letter-spacing: 0.26em;
-    }
-    .tech-cinematic-kicker::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: currentColor;
-      box-shadow: 0 0 0 7px rgba(215, 178, 105, 0.12);
-    }
-    .tech-cinematic-title {
-      color: #FFF8E8;
-      font-size: clamp(30px, 3.6vw, 46px);
-      line-height: 1.08;
       letter-spacing: 0;
-      font-weight: 700;
-      margin-bottom: 16px;
-      word-break: keep-all;
-      overflow-wrap: normal;
-      text-shadow: 0 2px 26px rgba(18, 12, 8, 0.82);
+      font-feature-settings: "palt" 1;
     }
-    .tech-cinematic-body {
-      color: rgba(248, 241, 223, 0.86);
-      font-size: 14px;
-      line-height: 1.72;
-      font-weight: 500;
-      text-shadow: 0 2px 22px rgba(18, 12, 8, 0.76);
-    }
-    .tech-scroll-cue {
-      position: absolute;
-      right: clamp(18px, 3vw, 42px);
-      z-index: 4;
-      display: grid;
-      justify-items: center;
-      gap: 10px;
-      bottom: clamp(28px, 5vw, 58px);
-      color: rgba(248, 241, 223, 0.78);
-      text-shadow: 0 2px 16px rgba(18, 12, 8, 0.68);
-      pointer-events: none;
-    }
-    .tech-scroll-cue span {
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-      font-size: 10px;
+    .pain-solution-brand-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      width: min(9.4em, 100%);
+      margin: 0;
       line-height: 1;
-      font-weight: 700;
-      letter-spacing: 0.22em;
+      white-space: nowrap;
     }
-    .tech-scroll-cue i {
+    .pain-solution-brand-row[data-reveal] {
+      filter: blur(5px);
+      transform: translateY(20px) scale(0.94);
+      transition:
+        opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 640ms cubic-bezier(0.16, 1, 0.3, 1),
+        filter 640ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pain-solution-brand-row[data-reveal].is-visible {
+      filter: blur(0);
+      transform: none;
+    }
+    .pain-solution-brand {
+      display: inline-block;
       position: relative;
-      display: block;
-      width: 1px;
-      height: 42px;
-      overflow: hidden;
-      background: rgba(248, 241, 223, 0.24);
+      color: var(--brand-gold-deep);
+      background:
+        linear-gradient(
+          105deg,
+          #BD6A84 0%,
+          #E7A56E 34%,
+          #A77B35 52%,
+          #F0D69B 66%,
+          #B96A82 100%
+        );
+      background-size: 100% 100%;
+      background-position: 50% 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter:
+        drop-shadow(0 1px 0 rgba(72, 45, 26, 0.1))
+        drop-shadow(0 0 5px rgba(240, 214, 155, 0.14));
+      font-size: clamp(38px, 4.8vw, 46px);
+      font-weight: 700;
+      letter-spacing: 0;
+      -webkit-text-fill-color: transparent;
     }
-    .tech-scroll-cue i::before {
-      content: "";
+    .pain-solution-brand::after {
       position: absolute;
-      left: 0;
-      top: 0;
-      width: 1px;
-      height: 18px;
-      background: #F8F1DF;
-      animation: techScrollCue 1.65s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      inset: 0;
+      content: attr(data-shine-text);
+      pointer-events: none;
+      color: transparent;
+      background:
+        linear-gradient(
+          102deg,
+          rgba(255,255,255,0) 0%,
+          rgba(255,255,255,0) 34%,
+          rgba(255,246,213,0.26) 43%,
+          rgba(255,250,232,0.74) 50%,
+          rgba(240,214,155,0.42) 57%,
+          rgba(255,255,255,0) 66%,
+          rgba(255,255,255,0) 100%
+        );
+      background-size: 320% 100%;
+      background-position: 210% 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: none;
+      opacity: 0;
+      will-change: background-position, opacity;
     }
-    .tech-scroll-cue::after {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-right: 1px solid currentColor;
-      border-bottom: 1px solid currentColor;
-      transform: rotate(45deg);
-      opacity: 0.9;
+    .pain-solution-brand-row.is-visible .pain-solution-brand::after {
+      animation: pain-esv10-shine-sweep 4.4s linear 180ms infinite;
     }
-    @keyframes techScrollCue {
-      0% {
+    @media (prefers-reduced-motion: reduce) {
+      .pain-solution-brand::after {
+        animation: none;
         opacity: 0;
-        transform: translateY(-18px);
       }
-      34% {
-        opacity: 1;
+    }
+    .pain-solution-particle {
+      margin-left: 0.04em;
+      color: var(--brand-brown);
+      font-size: clamp(27px, 3.2vw, 33px);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    @keyframes pain-esv10-shine-sweep {
+      0%, 14% {
+        background-position: 210% 50%;
+        opacity: 0;
+      }
+      22%, 58% {
+        opacity: 0.92;
+      }
+      70% {
+        background-position: -110% 50%;
+        opacity: 0;
       }
       100% {
+        background-position: -110% 50%;
         opacity: 0;
-        transform: translateY(42px);
       }
     }
-    .tech-scroll-badge {
-      position: absolute;
-      top: 24px;
-      left: 24px;
-      z-index: 2;
-      color: #F8F1DF;
-      background: rgba(42, 31, 21, 0.18);
-      border: 1px solid rgba(248, 241, 223, 0.14);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
-      backdrop-filter: blur(12px) saturate(1.25);
-      -webkit-backdrop-filter: blur(12px) saturate(1.25);
+    .tech-video-panel {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .tech-video-card {
+      overflow: hidden;
+      max-width: 430px;
+      margin: 0 auto;
+      border-radius: 18px;
+      background: #EFE5CC;
+      border: 1px solid rgba(139, 111, 63, 0.18);
+      box-shadow: 0 18px 40px rgba(61, 46, 31, 0.12);
+    }
+    .tech-video-card video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      height: auto;
+      object-fit: cover;
+      object-position: center center;
+      background: #EFE5CC;
+    }
+    .step-process-media {
+      max-width: 900px;
+      margin: 0 auto;
+      padding-left: 28px !important;
+      padding-right: 28px !important;
+    }
+    .step-process-card {
+      overflow: hidden;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 12px !important;
+      border-radius: 22px !important;
+      background: #EFE5CC;
+      box-shadow: 0 18px 40px rgba(61, 46, 31, 0.1);
+    }
+    .step-process-card video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      object-fit: contain;
+      border-radius: 16px !important;
+      background: #EFE5CC;
+    }
+    .tech-feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 760px;
+      margin: 18px auto 0;
+    }
+    .tech-feature-card {
+      min-width: 0;
+      padding: 16px 16px 15px;
+      border-radius: 14px;
+      background: rgba(255, 253, 247, 0.66);
+      border: 1px solid rgba(139, 111, 63, 0.13);
+      box-shadow: 0 12px 26px rgba(61, 46, 31, 0.07);
+    }
+    .tech-feature-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #B76E79;
+      background: rgba(183, 110, 121, 0.12);
+      border: 1px solid rgba(183, 110, 121, 0.24);
       border-radius: 999px;
-      padding: 8px 13px;
+      padding: 5px 9px 5px 8px;
+      font-family: var(--font-latin), var(--font-body);
       font-size: 10px;
       line-height: 1;
       font-weight: 700;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.18em;
+      margin-bottom: 10px;
+    }
+    .tech-feature-tag::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: #B76E79;
+      box-shadow: 0 0 0 4px rgba(183, 110, 121, 0.14);
+    }
+    .tech-feature-title {
+      color: var(--brand-brown);
+      font-size: 15px;
+      line-height: 1.45;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    .tech-feature-body {
+      margin-top: 7px;
+      color: var(--brand-brown-soft);
+      font-size: 12px;
+      line-height: 1.62;
+      font-weight: 600;
     }
     .before-after-carousel-frame {
       max-width: 760px;
       margin: 0 auto;
       position: relative;
     }
+    .technical-document-archive {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: var(--document-library-max-width);
+      margin: 0 auto;
+      padding: var(--document-library-padding);
+    }
+    .technical-document-archive-title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .technical-document-archive-visual {
+      margin: 0;
+    }
+    .technical-document-archive-visual img {
+      display: block;
+      width: 100%;
+      height: auto;
+      box-shadow: var(--document-library-shadow);
+    }
+    .asia-network-proof {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: var(--asia-network-max-width);
+      margin: 0 auto;
+      padding: var(--asia-network-padding);
+    }
+    .asia-network-proof-title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .asia-network-proof-visual {
+      position: relative;
+      margin: 0;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .asia-network-proof-visual img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .asia-network-motion {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .asia-network-motion svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .asia-network-route {
+      fill: none;
+      stroke: url(#asia-network-route-gradient);
+      stroke-linecap: round;
+      stroke-width: 4.6;
+      opacity: 0.38;
+      filter: drop-shadow(0 0 4px var(--asia-network-motion-rose-glow));
+    }
+    .asia-network-route-sheen {
+      fill: none;
+      stroke: url(#asia-network-route-sheen-gradient);
+      stroke-linecap: round;
+      stroke-width: 7.4;
+      opacity: 0.12;
+      filter: drop-shadow(0 0 7px var(--asia-network-motion-glow)) drop-shadow(0 0 15px var(--asia-network-motion-rose-glow));
+      animation: asia-network-route-sheen var(--asia-network-route-sheen-duration) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      will-change: opacity;
+    }
+    .asia-network-route-sheen-2 { animation-delay: -0.52s; }
+    .asia-network-route-sheen-3 { animation-delay: -1.04s; }
+    .asia-network-route-sheen-4 { animation-delay: -1.56s; }
+    .asia-network-route-sheen-5 { animation-delay: -2.08s; }
+    .asia-network-point-halo {
+      fill: none;
+      stroke: var(--asia-network-motion-gold);
+      stroke-width: 3;
+      filter: drop-shadow(0 0 9px var(--asia-network-motion-glow));
+      opacity: 0.12;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: asia-network-point-halo var(--asia-network-point-duration) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      will-change: transform, opacity;
+    }
+    .asia-network-point {
+      fill: var(--asia-network-motion-rose);
+      stroke: var(--asia-network-motion-highlight);
+      stroke-width: 1.5;
+      filter: drop-shadow(0 0 10px var(--asia-network-motion-rose-glow)) drop-shadow(0 0 18px var(--asia-network-motion-glow));
+      opacity: 0.72;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: asia-network-point-pulse var(--asia-network-point-duration) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      will-change: transform, opacity;
+    }
+    .asia-network-point-glint {
+      fill: var(--asia-network-motion-highlight);
+      filter: drop-shadow(0 0 8px var(--asia-network-motion-glow));
+      opacity: 0.94;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: asia-network-point-glint var(--asia-network-point-duration) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      will-change: transform, opacity;
+    }
+    .asia-network-point-2 { animation-delay: -0.45s; }
+    .asia-network-point-3 { animation-delay: -0.9s; }
+    .asia-network-point-4 { animation-delay: -1.35s; }
+    .asia-network-point-5 { animation-delay: -1.8s; }
+    @keyframes asia-network-route-sheen {
+      0%, 100% { opacity: 0.12; }
+      28% { opacity: 0.3; }
+      48% { opacity: 0.9; }
+      68% { opacity: 0.38; }
+    }
+    @keyframes asia-network-point-halo {
+      0%, 100% { opacity: 0.1; transform: scale(0.72); }
+      42% { opacity: 0.88; transform: scale(1.14); }
+      72% { opacity: 0.2; transform: scale(1.82); }
+    }
+    @keyframes asia-network-point-pulse {
+      0%, 100% { opacity: 0.6; transform: scale(0.84); }
+      34% { opacity: 1; transform: scale(1.18); }
+      64% { opacity: 0.76; transform: scale(0.98); }
+    }
+    @keyframes asia-network-point-glint {
+      0%, 100% { opacity: 0.38; transform: scale(0.66); }
+      34% { opacity: 1; transform: scale(1.2); }
+      64% { opacity: 0.56; transform: scale(0.8); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .asia-network-route,
+      .asia-network-route-sheen,
+      .asia-network-point-halo,
+      .asia-network-point,
+      .asia-network-point-glint {
+        animation: none;
+      }
+      .asia-network-route { opacity: 0.38; }
+      .asia-network-route-sheen { opacity: 0.3; }
+      .asia-network-point-halo { opacity: 0.2; transform: none; }
+      .asia-network-point { opacity: 0.72; transform: none; }
+      .asia-network-point-glint { opacity: 0.82; transform: none; }
+    }
     .before-after-track {
       display: flex;
-      gap: 14px;
+      align-items: flex-start;
+      gap: var(--before-after-track-gap);
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
-      padding: 0 0 10px;
+      padding: 0 0 var(--before-after-track-padding-bottom);
     }
     .before-after-track::-webkit-scrollbar {
       display: none;
     }
     .before-after-slide {
       flex: 0 0 100%;
+      align-self: flex-start;
       scroll-snap-align: start;
       scroll-snap-stop: always;
       overflow: hidden;
-      border-radius: 16px;
-      background: #F8F1DF;
-      border: 1px solid rgba(139, 111, 63, 0.16);
-      box-shadow: 0 18px 38px rgba(61, 46, 31, 0.1);
+      border-radius: var(--before-after-slide-radius);
+      background: var(--before-after-slide-surface);
+      border: 1px solid var(--before-after-slide-border);
+      box-shadow: var(--before-after-slide-shadow);
     }
     .before-after-image-wrap {
       position: relative;
-      background: #EFE5CC;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      container-type: inline-size;
+      aspect-ratio: var(--before-after-media-ratio);
+      overflow: hidden;
+      background: var(--brand-cream-soft);
     }
     .before-after-image-wrap img {
       display: block;
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
+    }
+    .before-after-image-panel {
+      position: relative;
+      flex: 0 0 50%;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+      background: var(--brand-cream-soft);
+    }
+    .before-after-image-panel img {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: auto;
+      height: 200%;
+      max-width: none;
+      transform: translateX(-50%);
+    }
+    .before-after-image-panel-after img {
+      top: -100%;
+    }
+    .before-after-image-label {
+      position: absolute;
+      z-index: 2;
+      left: var(--before-after-label-inset);
+      padding: 0;
+      color: var(--before-after-label-color);
+      pointer-events: none;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: var(--before-after-label-size);
+      line-height: 1;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+    .before-after-image-label-split {
+      top: var(--before-after-label-inset);
     }
     .before-after-case-label {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 16px 16px;
+      gap: var(--before-after-caption-gap);
+      padding: var(--before-after-caption-padding);
+    }
+    .before-after-case-index {
+      color: var(--brand-rose);
+      font-family: var(--font-latin), var(--font-body);
+      font-size: var(--before-after-case-index-size);
+      font-weight: 600;
+      letter-spacing: var(--before-after-case-index-tracking);
+    }
+    .before-after-case-count {
+      color: var(--brand-gold-deep);
+      font-family: var(--font-body);
+      font-size: var(--before-after-case-count-size);
+      font-weight: 600;
+      line-height: 1;
     }
     .before-after-arrow {
       position: absolute;
       top: 50%;
       z-index: 3;
       display: flex;
-      width: 40px;
-      height: 40px;
-      min-height: 40px !important;
+      width: var(--before-after-control-size);
+      height: var(--before-after-control-size);
+      min-height: var(--before-after-control-size) !important;
       align-items: center;
       justify-content: center;
-      border-radius: 999px;
-      color: #F5EDD8;
-      background: rgba(42, 31, 21, 0.58);
-      border: 1px solid rgba(245, 237, 216, 0.3);
-      box-shadow:
-        inset 0 1px 0 rgba(255,255,255,0.2),
-        0 10px 22px rgba(42,31,21,0.18);
-      backdrop-filter: blur(9px) saturate(1.25);
-      -webkit-backdrop-filter: blur(9px) saturate(1.25);
+      border-radius: var(--before-after-control-radius);
+      color: var(--before-after-control-foreground);
+      background: var(--before-after-control-surface);
+      border: 1px solid var(--before-after-control-border);
+      box-shadow: var(--before-after-control-shadow);
+      backdrop-filter: var(--before-after-control-backdrop);
+      -webkit-backdrop-filter: var(--before-after-control-backdrop);
       transform: translateY(-50%);
       transition: opacity 180ms ease, transform 180ms ease;
     }
@@ -655,30 +1043,30 @@
       opacity: 0.28;
     }
     .before-after-arrow-left {
-      left: 12px;
+      left: var(--before-after-control-offset);
     }
     .before-after-arrow-right {
-      right: 12px;
+      right: var(--before-after-control-offset);
     }
     .before-after-dots {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 7px;
-      margin-top: 12px;
+      gap: var(--before-after-dot-gap);
+      margin-top: var(--before-after-dot-offset);
     }
     .before-after-dot {
-      width: 6px;
-      height: 6px;
-      min-height: 6px !important;
+      width: var(--before-after-dot-size);
+      height: var(--before-after-dot-size);
+      min-height: var(--before-after-dot-size) !important;
       padding: 0 !important;
-      border-radius: 999px;
-      background: rgba(184, 152, 90, 0.34);
+      border-radius: var(--before-after-control-radius);
+      background: var(--before-after-dot-color);
       transition: width 220ms ease, background 220ms ease;
     }
     .before-after-dot.is-active {
-      width: 22px;
-      background: #B76E79;
+      width: var(--before-after-dot-active-width);
+      background: var(--before-after-dot-active-color);
     }
     .hero-overlay {
       background: linear-gradient(
@@ -706,6 +1094,238 @@
     }
     .hero-title-line {
       display: block;
+    }
+    .voice-review-section {
+      max-width: 682px;
+      margin: 0 auto 30px;
+      padding: 0;
+      background: var(--brand-cream);
+      border: 0;
+      box-shadow: none;
+    }
+    .voice-hybrid-frame {
+      position: relative;
+      width: 100%;
+      max-width: 682px;
+      margin: 0 auto;
+      background: var(--brand-cream);
+      container-type: inline-size;
+      isolation: isolate;
+    }
+    .voice-hybrid-base {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+    .voice-hybrid-text {
+      position: absolute;
+      z-index: 2;
+      margin: 0;
+      color: var(--brand-brown);
+      font-family: var(--font-body);
+      font-feature-settings: "palt" 1;
+      letter-spacing: 0;
+      text-rendering: geometricPrecision;
+      -webkit-font-smoothing: antialiased;
+    }
+    .voice-hybrid-main-title {
+      top: 2.6%;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-family: var(--font-latin), var(--font-body);
+      font-size: 7.6cqw;
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: 0.22em;
+      padding-left: 0.22em;
+      color: #2A1F15;
+    }
+    .voice-hybrid-subtitle {
+      top: 12.15%;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-size: 3.02cqw;
+      line-height: 1.16;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #2A1F15;
+    }
+	    .voice-hybrid-quote {
+	      font-size: 3.34cqw;
+	      line-height: 1.64;
+	      font-weight: 650;
+	      color: #2A1F15;
+	    }
+	    .voice-hybrid-em {
+	      color: var(--brand-rose);
+	      font-weight: 750;
+	      padding: 0 0.05em 0.02em;
+	      border-radius: 0.08em;
+	      background: linear-gradient(transparent 54%, rgba(183, 110, 121, 0.24) 54%);
+	      box-decoration-break: clone;
+	      -webkit-box-decoration-break: clone;
+	    }
+	    .voice-hybrid-source {
+	      font-size: 2.02cqw;
+	      line-height: 1;
+	      font-weight: 500;
+	      letter-spacing: 0.14em;
+	      color: #3D2E1F;
+	    }
+	    .voice-hybrid-quote-1 {
+	      top: 25.55%;
+	      left: 39.3%;
+	      width: 51%;
+	    }
+	    .voice-hybrid-quote-2 {
+	      top: 46.2%;
+	      left: 16.5%;
+	      width: 49.5%;
+	    }
+    .voice-hybrid-quote-3 {
+      top: 68.05%;
+      left: 42.4%;
+      width: 46.8%;
+      font-size: 2.74cqw;
+      line-height: 1.5;
+    }
+    .business-model-image-section {
+      position: relative;
+      margin: 0 0 clamp(48px, 12vw, 72px);
+      padding: 0;
+      background: var(--brand-cream);
+      overflow: hidden;
+      container-type: inline-size;
+    }
+    .business-model-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: none;
+      background: var(--brand-cream);
+    }
+    .business-model-final-copy {
+      position: absolute;
+      z-index: 2;
+      top: 90%;
+      left: 19%;
+      right: 19%;
+      height: 7%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.22em;
+      background: var(--brand-cream);
+      color: var(--brand-brown);
+      font-family: var(--font-serif);
+      letter-spacing: 0.02em;
+      text-align: center;
+      pointer-events: none;
+    }
+    .business-model-final-main {
+      display: block;
+      font-size: clamp(19px, 5.3cqw, 38px);
+      line-height: 1.08;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .business-model-final-sub {
+      display: block;
+      font-size: clamp(17px, 4.7cqw, 32px);
+      line-height: 1.08;
+      font-weight: 800;
+      color: var(--brand-gold-deep);
+      white-space: nowrap;
+    }
+    .solution-image-section {
+      margin: 0 16px 34px;
+      background: var(--brand-cream);
+    }
+    .solution-image-frame {
+      position: relative;
+      max-width: 682px;
+      margin: 0 auto;
+      overflow: hidden;
+      background: var(--brand-cream);
+      container-type: inline-size;
+    }
+    .solution-image-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .solution-hybrid-base {
+      user-select: none;
+    }
+    .solution-copy-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .solution-card-copy {
+      position: absolute;
+      left: 38%;
+      width: 53%;
+      color: var(--brand-brown);
+      pointer-events: none;
+      text-rendering: geometricPrecision;
+      -webkit-font-smoothing: antialiased;
+    }
+    .solution-card-copy--1 { top: 38%; }
+    .solution-card-copy--2 { top: 55.2%; }
+    .solution-card-copy--3 { top: 71.4%; }
+    .solution-card-copy--4 { top: 87.2%; }
+    .solution-card-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(12px, 2.7vw, 25px);
+      line-height: 1.28;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .solution-card-title .accent {
+      color: var(--brand-gold-deep);
+    }
+    .solution-card-rule {
+      display: block;
+      width: 82%;
+      height: 1px;
+      margin: 4.4% 0 4.8%;
+      background: linear-gradient(90deg, rgba(184, 152, 90, 0.78), rgba(184, 152, 90, 0.38));
+      position: relative;
+    }
+    .solution-card-rule::after {
+      content: "";
+      position: absolute;
+      right: -5px;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #C7A452;
+      transform: translateY(-50%);
+    }
+    .solution-card-body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: clamp(9px, 1.55vw, 13px);
+      line-height: 1.56;
+      font-weight: 700;
+      letter-spacing: 0;
+      color: #3C2E24;
+    }
+    @supports (font-size: 1cqw) {
+      .solution-card-title {
+        font-size: clamp(12px, 3.72cqw, 25px);
+      }
+      .solution-card-body {
+        font-size: clamp(9px, 1.9cqw, 13px);
+      }
     }
     body::after {
       content: '';
@@ -843,49 +1463,38 @@
         border-radius: 0;
         margin-left: -16px;
         margin-right: -16px;
-        padding: 34px 22px 32px;
+        padding: 32px 22px 34px;
         border: 0;
       }
       .pain-speech {
-        width: min(78vw, 318px);
-        padding: 21px 18px 23px;
-        margin-bottom: 22px;
+        width: min(82vw, 318px);
+        padding: 20px 18px 22px;
+        margin-bottom: 23px;
       }
       .pain-speech-sub {
         font-size: 15px;
       }
       .pain-speech-main {
-        font-size: 33px;
-        line-height: 1.04;
+        font-size: 30px;
+        line-height: 1.12;
       }
       .pain-speech-tail {
-        font-size: 24px;
+        font-size: 23px;
+        line-height: 1.22;
       }
       .pain-visual-illustration {
-        width: min(84vw, 332px);
-        height: 224px;
-        margin-bottom: 22px;
-      }
-      .pain-visual-figure {
-        width: 61%;
-      }
-      .pain-visual-figure-left {
-        left: -1px;
-        top: 0;
-      }
-      .pain-visual-figure-right {
-        right: -1px;
-        top: 32px;
+        width: min(82vw, 318px);
+        margin-bottom: 24px;
       }
       .pain-check-list {
-        gap: 13px;
+        gap: 12px;
         max-width: 320px;
       }
       .pain-check-item {
         grid-template-columns: 22px minmax(0, 1fr);
         gap: 8px;
         font-size: 14px;
-        line-height: 1.64;
+        line-height: 1.52;
       }
       .pain-check-icon {
         width: 23px;
@@ -893,34 +1502,40 @@
         transform: translateX(-8px);
       }
       .pain-check-text {
-        padding-bottom: 4px;
+        padding-bottom: 9px;
       }
       .pain-solution-link {
-        margin-top: 26px;
+        margin-top: 44px;
+        padding-bottom: 30px;
       }
       .pain-solution-copy {
-        font-size: 22px;
-        line-height: 1.42;
+        font-size: 28px;
+        line-height: 1.18;
+      }
+      .pain-solution-brand {
+        font-size: 41px;
+      }
+      .pain-solution-particle {
+        font-size: 29px;
+      }
+      .pain-solution-axis--top {
+        height: 42px;
+        margin-bottom: 10px;
+      }
+      .pain-solution-axis--middle,
+      .pain-solution-axis--lower {
+        height: 28px;
       }
       .step-process-media {
-        padding-left: 8px !important;
-        padding-right: 8px !important;
+        padding-left: 6px !important;
+        padding-right: 6px !important;
       }
       .step-process-card {
-        padding: 7px !important;
-        border-radius: 18px !important;
+        padding: 5px !important;
+        border-radius: 16px !important;
       }
       .step-process-card video {
-        border-radius: 13px !important;
-      }
-      .testimonial-card-mobile {
-        padding: 26px 22px !important;
-      }
-      .testimonial-quote-mobile {
-        font-size: 17px !important;
-        line-height: 1.58 !important;
-        letter-spacing: 0 !important;
-        text-wrap: balance;
+        border-radius: 12px !important;
       }
       .final-highlights-grid {
         position: relative !important;
@@ -983,93 +1598,92 @@
         font-size: 12px;
         line-height: 1.5;
       }
-      .tech-cinematic-section {
-        min-height: 680dvh;
+      .home-care-award-head {
+        min-height: 118px;
+        margin-left: -24px;
+        margin-right: -24px;
+        margin-bottom: 15px;
+        padding: 0 64px;
       }
-      .tech-cinematic-sticky {
-        min-height: 100dvh;
+      .home-care-award-copy {
+        width: min(100%, 276px);
       }
-      .tech-cinematic-layout {
-        position: relative;
-        width: 100%;
-        min-height: 100dvh;
-        padding: 0;
-        display: block;
+      .home-care-laurel {
+        top: 55%;
+        width: 42px;
+        opacity: 0.48;
       }
-      .tech-cinematic-media {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        min-height: 0;
-        border-radius: 0;
-        transform: scale(1.04);
+      .home-care-laurel-left {
+        left: 19px;
       }
-      .tech-cinematic-copy-stack {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        min-height: 0;
+      .home-care-laurel-right {
+        right: 19px;
       }
-      .tech-cinematic-copy {
-        inset: 0;
+      .tech-award-head {
+        min-height: 122px;
+        margin-left: -20px;
+        margin-right: -20px;
+        margin-bottom: 2px;
       }
-      .tech-cinematic-copy-inner {
-        width: min(82vw, 330px);
-        padding: 0;
-        border-radius: 0;
-        background: transparent;
-        box-shadow: none;
+      .tech-award-copy {
+        width: min(100%, 318px);
       }
-      .tech-cinematic-copy-inner::before {
-        inset: -18px -20px;
-        opacity: 0.84;
-        filter: blur(11px);
+      .tech-laurel {
+        top: 55%;
+        width: 38px;
+        opacity: 0.42;
       }
-      .tech-cinematic-copy:nth-child(1) .tech-cinematic-copy-inner {
-        left: 24px;
-        top: 12dvh;
+      .tech-laurel-left {
+        left: 7px;
       }
-      .tech-cinematic-copy:nth-child(2) .tech-cinematic-copy-inner {
-        right: 24px;
-        top: 18dvh;
+      .tech-laurel-right {
+        right: 7px;
       }
-      .tech-cinematic-copy:nth-child(3) .tech-cinematic-copy-inner {
-        left: 24px;
-        top: 11dvh;
+      .result-award-head {
+        min-height: 242px;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 12px 48px 28px;
       }
-      .tech-cinematic-copy:nth-child(4) .tech-cinematic-copy-inner {
-        right: 24px;
-        bottom: 16dvh;
+      .result-award-copy {
+        width: min(100%, 316px);
       }
-      .tech-cinematic-kicker {
-        margin-bottom: 10px;
-        color: #B76E79;
-        font-size: 9px;
-        letter-spacing: 0.22em;
+      .result-award-subcopy {
+        margin-top: 34px;
       }
-      .tech-cinematic-title {
-        color: #FFF8E8;
-        font-size: 25px;
-        line-height: 1.12;
-        margin-bottom: 9px;
+      .result-laurel {
+        top: 42%;
+        width: 42px;
+        opacity: 0.44;
       }
-      .tech-cinematic-body {
-        color: rgba(248, 241, 223, 0.86);
-        font-size: 12px;
-        line-height: 1.62;
+      .result-laurel-left {
+        left: 34px;
       }
-      .tech-scroll-cue {
-        right: 17px;
-        bottom: 26px;
-        gap: 8px;
+      .result-laurel-right {
+        right: 46px;
       }
-      .tech-scroll-cue span {
-        font-size: 9px;
-        letter-spacing: 0.18em;
+      .tech-video-card {
+        max-width: 318px;
+        border-radius: 18px;
       }
-      .tech-scroll-cue i {
-        height: 34px;
+      .tech-video-card video {
+        aspect-ratio: 9 / 16;
+      }
+      .tech-feature-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .tech-feature-card {
+        padding: 14px 15px 13px;
+        border-radius: 13px;
+      }
+      .tech-feature-title {
+        font-size: 14px;
+      }
+      .tech-feature-body {
+        font-size: 11.5px;
+        line-height: 1.58;
       }
       .product-lineup-shell {
         overflow: hidden;
@@ -1198,9 +1812,362 @@
       opacity: 1;
       transform: none;
     }
+    [data-solution-sequence] > .solution-card-copy {
+      opacity: 0;
+      transform: translateY(38px) scale(0.985);
+      filter: blur(2px);
+      transition: opacity 760ms cubic-bezier(0.22, 0.61, 0.36, 1),
+                  transform 760ms cubic-bezier(0.22, 0.61, 0.36, 1),
+                  filter 760ms cubic-bezier(0.22, 0.61, 0.36, 1);
+      will-change: opacity, transform, filter;
+    }
+    [data-solution-sequence] > .solution-card-copy.is-visible {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+    }
     @media (prefers-reduced-motion: reduce) {
-      h2, [data-reveal], [data-reveal-stagger] > * {
-        opacity: 1; transform: none; transition: none;
+      h2, [data-reveal], [data-reveal-stagger] > *, [data-solution-sequence] > * {
+        opacity: 1; transform: none; filter: none; transition: none;
+      }
+    }
+
+    /* Results: paired vertical proof videos */
+    .visible-extraction-section {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .visible-extraction-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-bottom: 10px;
+    }
+    .visible-extraction-kicker {
+      color: var(--brand-gold-deep);
+      font-family: var(--font-latin), var(--font-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+    .visible-extraction-note {
+      color: var(--brand-brown-soft);
+      font-size: 10px;
+      line-height: 1.4;
+      text-align: right;
+    }
+    .visible-extraction-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .visible-extraction-card {
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      background: var(--brand-brown);
+      box-shadow: 0 10px 23px rgba(61, 46, 31, 0.12);
+    }
+    .visible-extraction-card::after {
+      position: absolute;
+      inset: auto 0 0;
+      height: 38%;
+      content: '';
+      background: linear-gradient(to bottom, transparent, rgba(30, 22, 16, 0.76));
+      pointer-events: none;
+    }
+    .visible-extraction-card video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .visible-extraction-card-proof video {
+      transform: scale(1.28);
+      transform-origin: 50% 42%;
+    }
+    .visible-extraction-meta {
+      position: absolute;
+      z-index: 1;
+      right: 11px;
+      bottom: 11px;
+      left: 11px;
+      color: var(--brand-cream-light);
+    }
+    .visible-extraction-meta span {
+      display: block;
+      margin-bottom: 4px;
+      color: #F0D7AA;
+      font-family: var(--font-latin), var(--font-body);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      line-height: 1.1;
+    }
+    .visible-extraction-meta strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+    .visible-extraction-proof-badge {
+      position: absolute;
+      z-index: 1;
+      top: 10px;
+      right: 10px;
+      padding: 5px 7px;
+      border-radius: 999px;
+      color: #F0D7AA;
+      background: rgba(42, 31, 21, 0.78);
+      font-family: var(--font-latin), var(--font-body);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      line-height: 1;
+    }
+    .visible-extraction-summary {
+      margin-top: var(--space-4);
+      padding: 15px var(--space-4) 13px;
+      border-radius: 12px;
+      background: var(--brand-cream-light);
+      box-shadow: var(--shadow-speech-soft);
+    }
+    .visible-extraction-summary-intro {
+      margin: 0 0 var(--space-4);
+    }
+    .visible-extraction-summary-title {
+      margin: 0;
+      color: var(--brand-brown);
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      line-height: 1.28;
+    }
+    .visible-extraction-summary-copy {
+      margin: 7px 0 0;
+      color: var(--brand-brown-soft);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+    @media (max-width: 640px) {
+      .visible-extraction-head {
+        margin-bottom: var(--space-2);
+      }
+      .visible-extraction-note {
+        display: none;
+      }
+      .visible-extraction-card {
+        border-radius: 14px;
+      }
+      .visible-extraction-meta {
+        right: var(--space-2);
+        bottom: var(--space-2);
+        left: var(--space-2);
+      }
+      .visible-extraction-meta span {
+        margin-bottom: 3px;
+        font-size: 9px;
+        letter-spacing: 0.06em;
+      }
+      .visible-extraction-meta strong {
+        font-size: 11px;
+      }
+      .visible-extraction-proof-badge {
+        top: 7px;
+        right: 7px;
+        padding: 4px 5px;
+        font-size: 8px;
+        letter-spacing: 0.04em;
+      }
+      .visible-extraction-summary {
+        margin-top: 12px;
+        padding: 11px 12px 10px;
+        border-radius: 10px;
+      }
+      .visible-extraction-summary-intro {
+        margin: 0 0 12px;
+      }
+      .visible-extraction-summary-title {
+        font-size: 17px;
+      }
+      .visible-extraction-summary-copy {
+        margin-top: 4px;
+        font-size: 10px;
+        line-height: 1.5;
+      }
+      .technical-document-archive {
+        --document-library-padding: 20px 16px 28px;
+      }
+      .asia-network-proof {
+        --asia-network-padding: 20px 16px 28px;
+      }
+    }
+    .final-experience-cta {
+      padding: 0 42px 48px;
+    }
+    .final-experience-cta-inner {
+      max-width: var(--final-experience-max-width);
+      margin: 0 auto;
+      text-align: center;
+    }
+    .final-experience-video-shell {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--final-experience-video-radius);
+      background: var(--brand-brown);
+      box-shadow: 0 18px 36px rgba(61, 46, 31, 0.18);
+    }
+    .final-experience-video-shell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -22px 32px rgba(42, 31, 21, 0.12);
+    }
+    .final-experience-video-shell video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .final-experience-title {
+      margin: 30px 0 0;
+      color: var(--brand-brown);
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4.6vw, 42px);
+      font-weight: 500;
+      letter-spacing: 0.018em;
+      line-height: 1.34;
+      text-wrap: balance;
+    }
+    .final-experience-title-line {
+      white-space: nowrap;
+    }
+    .final-experience-copy {
+      margin: 14px 0 28px;
+      color: var(--brand-brown-soft);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.7;
+    }
+    .final-experience-consultation-button {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      width: min(100%, 620px);
+      min-height: var(--final-experience-button-height);
+      margin: 0 auto;
+      overflow: hidden;
+      border: 0;
+      border-radius: 999px;
+      color: #fffdf7;
+      background: linear-gradient(108deg, var(--brand-rose-light) 0%, var(--brand-rose) 44%, var(--brand-rose-deep) 100%);
+      box-shadow: var(--final-experience-button-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -1px 0 rgba(61, 46, 31, 0.14);
+      font-family: var(--font-body);
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.045em;
+      line-height: 1;
+      text-decoration: none;
+      transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+    }
+    .final-experience-consultation-button::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: -88%;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg 238deg,
+        rgba(255, 233, 185, 0.12) 258deg,
+        var(--brand-champagne-light) 282deg,
+        rgba(255, 253, 247, 0.98) 300deg,
+        var(--brand-rose-light) 320deg,
+        rgba(255, 233, 185, 0.14) 342deg,
+        transparent 358deg 360deg
+      );
+      pointer-events: none;
+      transform: rotate(0turn);
+      animation: finalExperienceButtonBorderOrbit var(--final-experience-border-orbit-duration) linear infinite;
+      will-change: transform;
+    }
+    .final-experience-consultation-button::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: 2px;
+      border-radius: inherit;
+      background: linear-gradient(108deg, var(--brand-rose-light) 0%, var(--brand-rose) 44%, var(--brand-rose-deep) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(61, 46, 31, 0.14);
+      pointer-events: none;
+    }
+    .final-experience-consultation-button > span,
+    .final-experience-consultation-button > svg {
+      position: relative;
+      z-index: 1;
+    }
+    .final-experience-consultation-button:hover {
+      color: #fffdf7;
+      transform: translateY(-2px);
+      box-shadow: 0 22px 40px rgba(152, 83, 95, 0.32), 0 8px 18px rgba(61, 46, 31, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.44);
+    }
+    .final-experience-consultation-button:focus-visible {
+      outline: 3px solid var(--brand-champagne-light);
+      outline-offset: 4px;
+    }
+    .final-experience-consultation-button:active {
+      transform: translateY(0);
+    }
+    @keyframes finalExperienceButtonBorderOrbit {
+      to {
+        transform: rotate(1turn);
+      }
+    }
+    @media (max-width: 640px) {
+      .final-experience-cta {
+        padding: 0 16px 44px;
+      }
+      .final-experience-video-shell {
+        border-radius: 14px;
+      }
+      .final-experience-title {
+        margin-top: 24px;
+        font-size: clamp(24px, 7vw, 28px);
+        line-height: 1.38;
+      }
+      .final-experience-copy {
+        margin: 12px 0 24px;
+        font-size: 13px;
+        line-height: 1.65;
+      }
+      .final-experience-consultation-button {
+        gap: 12px;
+        min-height: 80px;
+        font-size: 24px;
+        letter-spacing: 0.03em;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .final-experience-consultation-button,
+      .final-experience-consultation-button::before {
+        transition: none;
+        animation: none;
+      }
+      .final-experience-consultation-button::before {
+        opacity: 0.58;
+        transform: none;
       }
     }
   </style>
@@ -1208,8 +2175,10 @@
   <meta name="ext-resource-dependency" content="assets/section3-esv10.mp4" data-resource-id="section3Video" />
   <meta name="ext-resource-dependency" content="assets/section3-techvideo.mp4" data-resource-id="techVideo" />
   <meta name="ext-resource-dependency" content="assets/section3-techvideo-scroll.mp4" data-resource-id="techScrollVideo" />
-  <meta name="ext-resource-dependency" content="assets/section2-steps123.mp4" data-resource-id="section2Video" />
+  <meta name="ext-resource-dependency" content="assets/esv10-sebum-3stage-video-nosubs.mp4" data-resource-id="section2Video" />
   <meta name="ext-resource-dependency" content="assets/section5-esv10.mp4" data-resource-id="section5Video" />
+  <meta name="ext-resource-dependency" content="assets/esv10-final-promo.webm" data-resource-id="finalExperienceVideoWebm" />
+  <meta name="ext-resource-dependency" content="assets/esv10-final-promo.mp4" data-resource-id="finalExperienceVideo" />
   <template id="__bundler_thumbnail" data-bg-color="#1A1214">
     <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -1333,17 +2302,10 @@ const ResponsiveCopy = ({ desktop, mobile, className = "", style }) =>
 const PainIllustration = () =>
 <div className="pain-visual-illustration" role="img" aria-label="サロン集客に悩む女性オーナーのイラスト">
   <img
-    className="pain-visual-figure pain-visual-figure-left"
-    src="./assets/images/pain-illustration-left.png"
-    width="686"
-    height="792"
-    alt=""
-    loading="lazy" />
-  <img
-    className="pain-visual-figure pain-visual-figure-right"
-    src="./assets/images/pain-illustration-right.png"
-    width="720"
-    height="795"
+    className="pain-visual-image"
+    src="./assets/images/pain-illustration-gold-staggered.png"
+    width="1536"
+    height="1024"
     alt=""
     loading="lazy" />
 </div>;
@@ -1427,11 +2389,16 @@ const Intro = () =>
         ))}
       </div>
       <div className="pain-solution-link">
-        <span className="pain-solution-line" aria-hidden="true" />
-        <p className="pain-solution-copy font-display">
-          そのお悩みを、<br />
-          <strong>ESv10</strong>で売上導線へ。
+        <span className="pain-solution-axis pain-solution-axis--top" aria-hidden="true" />
+        <p className="pain-solution-copy font-display">そのお悩みを</p>
+        <span className="pain-solution-axis pain-solution-axis--middle" aria-hidden="true" />
+        <p className="pain-solution-brand-row font-display" data-reveal>
+          <span className="pain-solution-brand" data-shine-text="ESv10">ESv10</span>
+          <span className="pain-solution-particle">で</span>
         </p>
+        <span className="pain-solution-axis pain-solution-axis--lower" aria-hidden="true" />
+        <p className="pain-solution-copy pain-solution-copy--final font-display">売上導線へ。</p>
+        <span className="pain-solution-axis pain-solution-axis--arrow" aria-hidden="true" />
       </div>
     </section>
   </div>
@@ -1455,51 +2422,73 @@ const solutionCards = [
   {
     tag: "SUPPORT",
     title: "ESNAHによる運用伴走",
-    body: "日本国内代理店ESNAHが、施術プロトコル·スタッフ研修·集客素材までサロンに伴走します。",
-    mobileBody: "導入後の運用・研修・販促まで、サロンに伴走します。"
+    body: "日本で5社のみの指定代理店の一社・ESNAHが、施術プロトコル・スタッフ研修・集客素材までサロンに伴走します。",
+    mobileBody: "指定代理店ESNAHが、導入後の運用・研修・販促までサロンに伴走します。"
+  }
+];
+
+const solutionMerits = [
+  {
+    className: "solution-card-copy--1",
+    title: <>見える<span className="accent">体験</span>で<br />納得感をつくる</>,
+    body: <>施術後にその場で<br />確認できるから、信頼につながります。</>
+  },
+  {
+    className: "solution-card-copy--2",
+    title: <>新しい<span className="accent">毛穴ケア</span><br />メニューにしやすい</>,
+    body: <>既存メニューに組み込みやすく、<br />提案の幅が広がります。</>
+  },
+  {
+    className: "solution-card-copy--3",
+    title: <>自然な<span className="accent">物販導線</span>をつくる</>,
+    body: <>ホームケア提案まで<br />無理なくつなげます。</>
+  },
+  {
+    className: "solution-card-copy--4",
+    title: <><span className="accent">継続ケア</span>につなげる</>,
+    body: <>サロン後のケア提案で<br />長期的な関係を育てます。</>
   }
 ];
 
 const SolutionOverview = () =>
-<>
-  <div className="px-9 pt-2 pb-6">
-    <div className="text-center text-[12px] tracking-[0.32em] text-[#8B6F3F] font-semibold mb-4">SOLUTION</div>
-    <h2 className="font-display text-center text-[36px] leading-[1.15] tracking-tight">
-      見える体験を、<br />サロンの売上導線へ。
-    </h2>
-  </div>
-  <div className="px-[42px] pb-6">
-    <ResponsiveCopy
-      className="text-center text-[15px] leading-[1.7] text-[#3D2E1F]"
-      desktop={<>ESv10は、機器を置くだけの美容デバイスではありません。<br />施術メニュー、専用化粧品、導入後の運用サポートをひとつにし、<br />初回体験からホームケア提案までを自然につなげるサロン向けパッケージです。</>}
-      mobile="機器・施術・専用化粧品・運用支援をひとつに。初回体験からホームケア提案までつなげます。"
-    />
-  </div>
-  <div className="px-[42px] pb-12">
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" data-reveal-stagger>
-      {solutionCards.map((c, i) => (
-        <div key={i} className="bg-[#EFE5CC] border border-[#8B6F3F]/15 rounded-[14px] p-5 flex flex-col">
-          <div className="text-[10px] tracking-[0.28em] text-[#B76E79] font-semibold mb-3">{c.tag}</div>
-          <div className="font-semibold text-[15px] text-[#2A1F15] leading-[1.35] mb-2">{c.title}</div>
-          <p className="text-[12px] leading-[1.6] text-[#5C4A3A] desktop-copy">{c.body}</p>
-          <p className="text-[12px] leading-[1.6] text-[#5C4A3A] mobile-only">{c.mobileBody}</p>
-        </div>
-      ))}
+  <section className="solution-image-section" aria-label="ESv10がサロンの価値を高めます">
+    <div className="solution-image-frame">
+      <img
+        className="solution-hybrid-base"
+        src="assets/images/solution-merit-alpha-visual-base-pink-gold-text-no-lines-v2.png"
+        alt=""
+        aria-hidden="true"
+      />
+      <div className="solution-copy-layer" data-solution-sequence>
+        {solutionMerits.map((merit, index) => (
+          <div className={`solution-card-copy ${merit.className}`} key={index}>
+            <p className="solution-card-title">{merit.title}</p>
+            <span className="solution-card-rule" aria-hidden="true" />
+            <p className="solution-card-body">{merit.body}</p>
+          </div>
+        ))}
+      </div>
     </div>
-  </div>
-</>;
+  </section>;
 
 
 // --- Home Care Lineup ---
 const homeCareProducts = [
   {
-    category: "CLEANSE",
-    name: "ES Ultra Moist Micro Cleansing Foam",
-    jpName: "ウルトラモイスト マイクロ クレンジングフォーム",
-    image: "assets/products/cleansing-foam.jpg",
-    lead: "毛穴汚れ・角質ケアに。",
-    body: "AHA・PHA・BHA配合で、毛穴の皮脂汚れや古い角質をやさしくオフ。すっきり洗い上げながら、うるおい感を残します。",
-    tags: ["毛穴", "角質", "洗顔"]
+    category: "LIFT",
+    name: "ES Chitosan Lifting Complex Ampoule",
+    jpName: "キトサン リフティング コンプレックス アンプル",
+    image: "assets/products/chitosan-ampoule.jpg",
+    lead: "引き締まった印象のホームケアに。",
+    body: "キトサン由来成分が肌表面にうるおい膜を形成。ハリ感のある、すっきりとした肌印象へ導きます。",
+    tags: ["ハリ", "リフティング", "アンプル"],
+    crop: {
+      "--product-scale": "1.105",
+      "--product-hover-scale": "1.125",
+      "--product-zoom-from": "1.08",
+      "--product-position": "44% center",
+      "--product-origin": "44% center"
+    }
   },
   {
     category: "HYDRATE",
@@ -1544,20 +2533,13 @@ const homeCareProducts = [
     tags: ["UV", "SPF50+", "PA++++"]
   },
   {
-    category: "LIFT",
-    name: "ES Chitosan Lifting Complex Ampoule",
-    jpName: "キトサン リフティング コンプレックス アンプル",
-    image: "assets/products/chitosan-ampoule.jpg",
-    lead: "引き締まった印象のホームケアに。",
-    body: "キトサン由来成分が肌表面にうるおい膜を形成。ハリ感のある、すっきりとした肌印象へ導きます。",
-    tags: ["ハリ", "リフティング", "アンプル"],
-    crop: {
-      "--product-scale": "1.105",
-      "--product-hover-scale": "1.125",
-      "--product-zoom-from": "1.08",
-      "--product-position": "44% center",
-      "--product-origin": "44% center"
-    }
+    category: "CLEANSE",
+    name: "ES Ultra Moist Micro Cleansing Foam",
+    jpName: "ウルトラモイスト マイクロ クレンジングフォーム",
+    image: "assets/products/cleansing-foam.jpg",
+    lead: "毛穴汚れ・角質ケアに。",
+    body: "AHA・PHA・BHA配合で、毛穴の皮脂汚れや古い角質をやさしくオフ。すっきり洗い上げながら、うるおい感を残します。",
+    tags: ["毛穴", "角質", "洗顔"]
   }
 ];
 
@@ -1606,10 +2588,30 @@ const HomeCareLineup = () => {
   return (
     <>
       <div className="product-lineup-shell px-[42px] pb-12">
-        <div className="text-center text-[12px] tracking-[0.32em] text-[#8B6F3F] font-semibold mb-4">HOME CARE LINEUP</div>
-        <h2 className="font-display text-center text-[36px] leading-[1.15] tracking-tight mb-5">
-          施術後の納得を、<br />ホームケア提案へ。
-        </h2>
+        <div className="home-care-award-head">
+          <img
+            className="home-care-laurel home-care-laurel-left"
+            src="assets/images/home-care-laurel-gold.png"
+            alt=""
+            width="221"
+            height="370"
+            aria-hidden="true"
+          />
+          <div className="home-care-award-copy">
+            <div className="text-center text-[12px] tracking-[0.32em] text-[#8B6F3F] font-semibold mb-4">HOME CARE LINEUP</div>
+            <h2 className="font-display text-center text-[36px] leading-[1.15] tracking-tight mb-5">
+              施術後の納得を、<br />ホームケア提案へ。
+            </h2>
+          </div>
+          <img
+            className="home-care-laurel home-care-laurel-right"
+            src="assets/images/home-care-laurel-gold.png"
+            alt=""
+            width="221"
+            height="370"
+            aria-hidden="true"
+          />
+        </div>
         <ResponsiveCopy
           className="text-center text-[14px] leading-[1.7] text-[#3D2E1F] mb-8"
           desktop={<>ESv10の施術体験と一緒に提案できる、目的別ホームケアライン。<br />お客様の肌状態や悩みに合わせて、自然な物販導線をつくります。</>}
@@ -1728,267 +2730,85 @@ const techCards = [
   }
 ];
 
-const techSequenceFrameCount = 298;
-const techSequenceFrameSrc = (index) =>
-  `assets/tech-sequence-smooth/frame-${String(index + 1).padStart(3, "0")}.jpg`;
-
-const Transform = () => {
-  const sectionRef = useRef(null);
-  const techCanvasRef = useRef(null);
-  const [activeTech, setActiveTech] = useState(0);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    const canvas = techCanvasRef.current;
-    const context = canvas && canvas.getContext("2d", { alpha: false });
-    if (!section || !canvas || !context) return;
-
-    let disposed = false;
-    let frame = null;
-    let preloadTimer = null;
-    let preloadCursor = 0;
-    let currentFrame = 0;
-    let lastDrawnFrame = -1;
-    const images = new Array(techSequenceFrameCount);
-    const loading = new Set();
-    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-    const pixelRatio = () => Math.min(2, window.devicePixelRatio || 1);
-
-    const sizeCanvas = () => {
-      const rect = canvas.getBoundingClientRect();
-      const ratio = pixelRatio();
-      const width = Math.max(1, Math.round(rect.width * ratio));
-      const height = Math.max(1, Math.round(rect.height * ratio));
-
-      if (canvas.width !== width || canvas.height !== height) {
-        canvas.width = width;
-        canvas.height = height;
-      }
-
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      return rect;
-    };
-
-    const drawImageCover = (image, index) => {
-      const rect = sizeCanvas();
-      if (!rect.width || !rect.height) return;
-
-      const canvasRatio = rect.width / rect.height;
-      const imageRatio = image.naturalWidth / image.naturalHeight;
-      let drawWidth = rect.width;
-      let drawHeight = rect.height;
-      let drawX = 0;
-      let drawY = 0;
-
-      if (imageRatio > canvasRatio) {
-        drawHeight = rect.height;
-        drawWidth = drawHeight * imageRatio;
-        drawX = (rect.width - drawWidth) / 2;
-      } else {
-        drawWidth = rect.width;
-        drawHeight = drawWidth / imageRatio;
-        drawY = (rect.height - drawHeight) / 2;
-      }
-
-      context.fillStyle = "#1F1712";
-      context.fillRect(0, 0, rect.width, rect.height);
-      context.drawImage(image, drawX, drawY, drawWidth, drawHeight);
-      lastDrawnFrame = index;
-    };
-
-    const requestImage = (index) => {
-      const safeIndex = clamp(index, 0, techSequenceFrameCount - 1);
-      if (images[safeIndex] || loading.has(safeIndex)) return;
-
-      loading.add(safeIndex);
-      const image = new Image();
-      image.decoding = "async";
-      image.onload = () => {
-        const decoded = image.decode ? image.decode().catch(() => {}) : Promise.resolve();
-        decoded.then(() => {
-          loading.delete(safeIndex);
-          if (disposed) return;
-          images[safeIndex] = image;
-          if (lastDrawnFrame < 0 || safeIndex === currentFrame) {
-            drawFrame(currentFrame);
-          }
-        });
-      };
-      image.onerror = () => {
-        loading.delete(safeIndex);
-      };
-      image.src = techSequenceFrameSrc(safeIndex);
-    };
-
-    const nearestLoadedFrame = (index) => {
-      if (images[index]) return index;
-      for (let distance = 1; distance < techSequenceFrameCount; distance += 1) {
-        const before = index - distance;
-        const after = index + distance;
-        if (before >= 0 && images[before]) return before;
-        if (after < techSequenceFrameCount && images[after]) return after;
-      }
-      return -1;
-    };
-
-    const shouldDrawFrame = (index) => {
-      const rect = canvas.getBoundingClientRect();
-      const ratio = pixelRatio();
-      const width = Math.max(1, Math.round(rect.width * ratio));
-      const height = Math.max(1, Math.round(rect.height * ratio));
-      return index !== lastDrawnFrame || canvas.width !== width || canvas.height !== height;
-    };
-
-    const drawFrame = (index) => {
-      const safeIndex = clamp(index, 0, techSequenceFrameCount - 1);
-      currentFrame = safeIndex;
-      requestImage(safeIndex);
-
-      const loadedIndex = images[safeIndex] ? safeIndex : (lastDrawnFrame < 0 ? nearestLoadedFrame(safeIndex) : -1);
-      if (loadedIndex >= 0 && shouldDrawFrame(loadedIndex)) {
-        drawImageCover(images[loadedIndex], loadedIndex);
-      }
-    };
-
-    const preloadAround = (index) => {
-      for (let distance = 0; distance <= 16; distance += 1) {
-        requestImage(index - distance);
-        requestImage(index + distance);
-      }
-    };
-
-    const preloadAll = () => {
-      if (disposed) return;
-
-      let batch = 0;
-      while (batch < 8 && preloadCursor < techSequenceFrameCount) {
-        requestImage(preloadCursor);
-        preloadCursor += 1;
-        batch += 1;
-      }
-
-      if (preloadCursor < techSequenceFrameCount) {
-        preloadTimer = window.setTimeout(preloadAll, 36);
-      }
-    };
-
-    const update = () => {
-      frame = null;
-      const rect = section.getBoundingClientRect();
-      const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 1;
-      const scrollable = Math.max(1, rect.height - viewportHeight);
-      const progress = clamp(-rect.top / scrollable, 0, 1);
-      const stepProgress = progress * techCards.length;
-      const nextIndex = Math.min(techCards.length - 1, Math.floor(stepProgress));
-      const localProgress = clamp(stepProgress - nextIndex, 0, 1);
-      const fadeIn = clamp(localProgress / 0.1, 0, 1);
-      const fadeOut = clamp((1 - localProgress) / 0.1, 0, 1);
-      const copyOpacity = Math.min(fadeIn, fadeOut);
-      const copyY = (1 - copyOpacity) * 28;
-
-      section.style.setProperty("--tech-progress", progress.toFixed(4));
-      section.style.setProperty("--tech-local-progress", localProgress.toFixed(4));
-      section.style.setProperty("--tech-copy-opacity", copyOpacity.toFixed(4));
-      section.style.setProperty("--tech-copy-y", `${copyY.toFixed(1)}px`);
-      setActiveTech((prev) => (prev === nextIndex ? prev : nextIndex));
-
-      const targetFrame = Math.round(progress * (techSequenceFrameCount - 1));
-
-      preloadAround(targetFrame);
-      drawFrame(targetFrame);
-    };
-
-    const requestUpdate = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate);
-    requestImage(0);
-    requestImage(1);
-    requestImage(techSequenceFrameCount - 1);
-    preloadAll();
-    requestUpdate();
-
-    return () => {
-      disposed = true;
-      if (frame) cancelAnimationFrame(frame);
-      if (preloadTimer) window.clearTimeout(preloadTimer);
-      window.removeEventListener("scroll", requestUpdate);
-      window.removeEventListener("resize", requestUpdate);
-    };
-  }, []);
-
-  return (
-    <>
-      <div className="px-9 pb-6">
+const Transform = () =>
+<>
+  <div className="px-9 pb-6">
+    <div className="tech-award-head">
+      <img
+        className="tech-laurel tech-laurel-left"
+        src="assets/images/home-care-laurel-gold.png"
+        alt=""
+        width="221"
+        height="370"
+        aria-hidden="true"
+      />
+      <div className="tech-award-copy">
         <div className="text-center text-[12px] tracking-[0.32em] text-[#8B6F3F] font-semibold mb-4">TECHNOLOGY</div>
         <h2 className="font-display text-center text-[34px] leading-[1.2] tracking-tight">
-          特許技術が支える、<br />1台4機能のサロンデバイス。
+          特許技術が支える、<br />1台4機能の<br />サロンデバイス。
         </h2>
       </div>
-      <div className="px-[42px] pb-8">
-        <ResponsiveCopy
-          className="text-center text-[15px] leading-[1.7] text-[#3D2E1F]"
-          desktop={<>LED光線·加温·振動·マイクロカレント。<br />すべての施術に必要な4つの技術を、ひとつの手のひらに。</>}
-          mobile="4つの機能を1台に。毛穴ケアの体験価値を、サロンメニューにしやすい設計です。"
+      <img
+        className="tech-laurel tech-laurel-right"
+        src="assets/images/home-care-laurel-gold.png"
+        alt=""
+        width="221"
+        height="370"
+        aria-hidden="true"
+      />
+    </div>
+  </div>
+  <div className="px-[42px] pb-8">
+    <ResponsiveCopy
+      className="text-center text-[15px] leading-[1.7] text-[#3D2E1F]"
+      desktop={<>LED光線·加温·振動·マイクロカレント。<br />すべての施術に必要な4つの技術を、ひとつの手のひらに。</>}
+      mobile="4つの機能を1台に。毛穴ケアの体験価値を、サロンメニューにしやすい設計です。"
+    />
+  </div>
+  <div className="px-[42px] pb-8">
+    <section className="tech-video-panel" aria-label="ESv10 technology video">
+      <div className="tech-video-card">
+        <video
+          autoPlay muted loop playsInline
+          preload="auto"
+          poster="assets/tech-sequence-smooth/frame-025.jpg"
+          src={window.__resources && window.__resources.techVideo}
         />
       </div>
-      <div className="pb-10">
-        <section ref={sectionRef} className="tech-cinematic-section" aria-label="ESv10 technology scroll interaction">
-          <div className="tech-cinematic-sticky">
-            <div className="tech-cinematic-layout">
-              <div className="tech-cinematic-media">
-                <canvas
-                  ref={techCanvasRef}
-                  className="tech-cinematic-canvas"
-                  aria-hidden="true"
-                />
-              </div>
-              <div className="tech-cinematic-copy-stack">
-                {techCards.map((p, i) =>
-                  <div
-                    key={p.tag}
-                    className={`tech-cinematic-copy ${activeTech === i ? "is-active" : ""}`}
-                    aria-hidden={activeTech !== i}
-                  >
-                    <div className="tech-cinematic-copy-inner">
-                      <div className="tech-cinematic-kicker">{p.tag}</div>
-                      <div className="tech-cinematic-title">{p.title}</div>
-                      <p className="tech-cinematic-body desktop-copy">{p.body}</p>
-                      <p className="tech-cinematic-body mobile-only">{p.mobileBody}</p>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-            <div className="tech-scroll-cue" aria-hidden="true">
-              <span>SCROLL</span>
-              <i />
-            </div>
-          </div>
-        </section>
+      <div className="tech-feature-grid" data-reveal-stagger>
+        {techCards.map((p) =>
+          <article className="tech-feature-card" key={p.tag}>
+            <div className="tech-feature-tag">{p.tag}</div>
+            <h3 className="tech-feature-title">{p.title}</h3>
+            <p className="tech-feature-body desktop-copy">{p.body}</p>
+            <p className="tech-feature-body mobile-only">{p.mobileBody}</p>
+          </article>
+        )}
       </div>
-      <div className="step-process-media px-[42px] pb-4">
-        <div className="step-process-card bg-[#EFE5CC] rounded-[14px] border border-[#8B6F3F]/15 p-3">
-          <video
-            autoPlay muted loop playsInline
-            className="w-full h-auto rounded-[10px] bg-[#EFE5CC]"
-            src={window.__resources && window.__resources.section2Video}
-          />
-        </div>
-      </div>
-      <div className="px-[42px] pb-10">
-        <ResponsiveCopy
-          className="text-center text-[14px] leading-[1.65]"
-          style={{ color: '#5C4A3A' }}
-          desktop={<>クレンジング → 専用マスク 5～10分 → ESv10で15分マッサージ。<br />たった3ステップで、毛穴の老廃物がデバイスに見える形で抽出されます。</>}
-          mobile="専用マスク後、ESv10で15分。毛穴汚れが見える体験へ。"
-        />
-      </div>
-    </>
-  );
-};
+    </section>
+  </div>
+  <div className="step-process-media px-[42px] pb-4">
+    <div className="step-process-card bg-[#EFE5CC] rounded-[14px] border border-[#8B6F3F]/15 p-3">
+      <video
+        autoPlay muted loop playsInline
+        preload="auto"
+        poster="assets/esv10-sebum-3stage-video-poster.jpg"
+        className="w-full h-auto rounded-[10px] bg-[#EFE5CC]"
+      >
+        <source src={window.__resources && window.__resources.section2Video} type="video/mp4" />
+        <source src="assets/esv10-sebum-3stage-video-nosubs.webm" type="video/webm" />
+      </video>
+    </div>
+  </div>
+  <div className="px-[42px] pb-10">
+    <ResponsiveCopy
+      className="text-center text-[14px] leading-[1.65]"
+      style={{ color: '#5C4A3A' }}
+      desktop={<>クレンジング → 専用マスク 5～10分 → ESv10で15分マッサージ。<br />たった3ステップで、毛穴の老廃物がデバイスに見える形で抽出されます。</>}
+      mobile="専用マスク後、ESv10で15分。毛穴汚れが見える体験へ。"
+    />
+  </div>
+</>;
 
 
 // --- Features ---
@@ -2021,39 +2841,106 @@ const features = [
 
 const Features = () =>
 <>
-  <div className="px-9 pb-8">
-    <div className="text-center text-[12px] tracking-[0.32em] text-[#8B6F3F] font-semibold mb-4">FOUR PILLARS</div>
-    <h2 className="font-display text-center text-[46px] leading-[1.05] tracking-tight">
-      ESv10が選ばれる、<br />4つの理由。
+  <div className="px-8 pb-8 text-center">
+    <div className="mb-4 flex items-center justify-center gap-4 text-[12px] font-semibold tracking-[0.28em] text-[#8B6F3F]">
+      <span className="h-px w-12 bg-gradient-to-r from-transparent via-[#B8985A] to-transparent" />
+      <span>APPROACH</span>
+      <span className="h-px w-12 bg-gradient-to-r from-transparent via-[#B8985A] to-transparent" />
+    </div>
+    <h2 className="font-display text-[44px] leading-[1.12] tracking-tight">
+      ESv10が選ばれる、<br /><span className="text-[#8B6F3F]">4つの理由。</span>
     </h2>
+    <p className="mx-auto mt-5 max-w-[300px] text-[13px] font-semibold leading-[1.75] text-[#5C4A3A]">
+      見える体験から、ホームケア提案まで。サロンの売上導線へ自然につなげます。
+    </p>
   </div>
-  <div className="px-[42px] pb-12">
-    <div className="grid grid-cols-2 gap-3" data-reveal-stagger>
-      {features.map((f, i) =>
-        <div key={i} className="bg-[#EFE5CC] rounded-[14px] p-6 border border-[#8B6F3F]/15">
-          <div className="font-display text-[28px] text-[#B76E79] leading-none mb-4">{f.tag}</div>
-          <div className="font-semibold text-[15px] text-[#2A1F15] mb-2 leading-[1.35]">{f.title}</div>
-          <p className="text-[13px] leading-[1.6] text-[#5C4A3A] desktop-copy">{f.body}</p>
-          <p className="text-[13px] leading-[1.6] text-[#5C4A3A] mobile-only">{f.mobileBody}</p>
-        </div>
-      )}
+  <div className="px-5 pb-4">
+    <div className="space-y-6" data-reveal-stagger>
+      {features.map((f, i) => {
+        const isLeft = i % 2 === 0;
+        const approachMeta = [
+          { title: "見える結果体験", route: "リピート導線", tags: ["可視化", "納得感", "再来店"], mobileBody: "施術後にその場で確認でき、納得感につながります。" },
+          { title: "ホームケア提案", route: "物販導線", tags: ["自然提案", "継続ケア", "売上設計"], mobileBody: "施術後の流れで、ホームケアまで提案しやすい設計です。" },
+          { title: "1台4機能の統合", route: "メニュー化", tags: ["LED3波長", "温熱", "振動"], mobileBody: "4つの機能を1台に。新メニュー化しやすい構成です。" },
+          { title: "韓国発の導入実績", route: "信頼感", tags: ["韓国発", "500店舗以上", "体験価値"], mobileBody: "韓国・台湾で500店舗以上導入。韓国発の毛穴ケアデバイスです。" }
+        ][i];
+        return (
+          <article key={i} className={`relative ${isLeft ? "pl-[52px]" : "pr-[52px]"}`}>
+            <div className={`absolute top-8 ${isLeft ? "left-0" : "right-0"} flex h-[172px] w-11 items-center justify-center text-[#2A1F15]/70`}>
+              <div className="flex items-center gap-2 [writing-mode:vertical-rl]">
+                <span className="font-latin text-[15px] font-medium leading-none tracking-[0.16em]">APPROACH</span>
+                <span className="font-display text-[38px] font-medium leading-none">{f.tag}</span>
+              </div>
+            </div>
+            <div className={`relative overflow-hidden border border-[#8B6F3F]/15 bg-gradient-to-br from-[#FFFDF7]/95 via-[#F7F0DF]/95 to-[#FFF8EA]/90 p-6 shadow-[0_18px_38px_rgba(61,46,31,0.07),inset_0_1px_0_rgba(255,255,255,0.65)] ${isLeft ? "rounded-[34px_14px_54px_16px]" : "rounded-[14px_34px_16px_54px]"}`}>
+              <div className="pointer-events-none absolute -bottom-11 -right-10 h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(183,110,121,0.18),rgba(184,152,90,0.08)_62%,transparent_72%)]" />
+              <div className="relative">
+                <h3 className="font-display text-[25px] font-semibold leading-[1.25] tracking-[0.03em] text-[#8B6F3F]">
+                  {approachMeta.title}
+                </h3>
+                <div className="mt-4 inline-flex items-center gap-3 rounded-full border border-[#8B6F3F]/15 bg-[#FFFDF7]/90 px-4 py-2 shadow-[0_8px_18px_rgba(61,46,31,0.04)]">
+                  <span className="font-latin text-[10px] font-bold tracking-[0.20em] text-[#8B6F3F]">APPROACH</span>
+                  <span className="h-0 w-0 border-y-[5px] border-l-[8px] border-y-transparent border-l-[#B76E79]/80" />
+                  <span className="whitespace-nowrap text-[15px] font-bold tracking-[0.06em] text-[#2A1F15]">{approachMeta.route}</span>
+                </div>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {approachMeta.tags.map((tag) =>
+                    <span key={tag} className="rounded-full bg-gradient-to-br from-[#B8985A] via-[#A9854B] to-[#B76E79] px-3 py-1.5 text-[11px] font-bold leading-none text-[#FFFDF7] shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]">
+                      {tag}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-4 text-[13px] font-semibold leading-[1.85] tracking-[0.01em] text-[#2A1F15] desktop-copy">
+                  {f.body}
+                </p>
+                <p className="mt-4 text-[13px] font-semibold leading-[1.85] tracking-[0.01em] text-[#2A1F15] mobile-only">
+                  {approachMeta.mobileBody}
+                </p>
+              </div>
+            </div>
+          </article>
+        );
+      })}
     </div>
   </div>
 </>;
 
 
 const beforeAfterCases = [
-  "assets/results/before-after-new-01.jpg",
-  "assets/results/before-after-02.jpg",
-  "assets/results/before-after-new-02.jpg",
-  "assets/results/before-after-new-03.jpg",
+  "assets/results/esv10-before-after-02.jpg",
+  "assets/results/esv10-before-after-03.jpg",
+  "assets/results/esv10-before-after-04.jpg",
   "assets/results/before-after-new-04.jpg",
   "assets/results/before-after-08.jpg"
 ];
 
+const TechnicalDocumentArchive = () =>
+<section className="technical-document-archive" aria-labelledby="technical-document-archive-title">
+  <h2 id="technical-document-archive-title" className="technical-document-archive-title">
+    ESV10の信頼を証明する、13の公式資料
+  </h2>
+  <figure className="technical-document-archive-visual" data-reveal>
+    <img
+      src="assets/images/esv10-document-library-13-v3.png"
+      alt="ESV10の特許、認証、試験報告書を13件掲載した公式資料一覧"
+      loading="lazy"
+      decoding="async"
+      width="941"
+      height="1672"
+    />
+  </figure>
+</section>;
+
 const BeforeAfterCarousel = () => {
   const trackRef = useRef(null);
   const [activeCase, setActiveCase] = useState(0);
+
+  const syncTrackHeight = (index) => {
+    const track = trackRef.current;
+    const target = track?.children[index];
+    if (!track || !target) return;
+    track.style.height = String(target.getBoundingClientRect().height + 10) + "px";
+  };
 
   const scrollToCase = (index) => {
     const track = trackRef.current;
@@ -2061,6 +2948,7 @@ const BeforeAfterCarousel = () => {
     const nextIndex = Math.max(0, Math.min(index, beforeAfterCases.length - 1));
     const target = track.children[nextIndex];
     if (!target) return;
+    syncTrackHeight(nextIndex);
     track.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
     setActiveCase(nextIndex);
   };
@@ -2078,6 +2966,7 @@ const BeforeAfterCarousel = () => {
           ? index
           : bestIndex;
       }, 0);
+      syncTrackHeight(nextIndex);
       setActiveCase(nextIndex);
     };
     const onScroll = () => {
@@ -2086,12 +2975,15 @@ const BeforeAfterCarousel = () => {
     };
 
     updateActive();
+    const onResize = () => syncTrackHeight(activeCase);
+    window.addEventListener("resize", onResize);
     track.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("resize", onResize);
       track.removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [activeCase]);
 
   return (
     <div className="px-[42px] pb-8">
@@ -2100,11 +2992,37 @@ const BeforeAfterCarousel = () => {
           {beforeAfterCases.map((src, i) => (
             <figure key={src} className="before-after-slide">
               <div className="before-after-image-wrap">
-                <img src={src} alt={`ESv10 Before After case ${i + 1}`} loading={i === 0 ? "eager" : "lazy"} />
+                {i < 3 ? (
+                  <>
+                    <div className="before-after-image-panel before-after-image-panel-before">
+                      <img
+                        src={src}
+                        alt={"ESv10 Before After case " + (i + 1)}
+                        loading={i === 0 ? "eager" : "lazy"}
+                      />
+                      <span className="before-after-image-label before-after-image-label-split">Before</span>
+                    </div>
+                    <div className="before-after-image-panel before-after-image-panel-after">
+                      <img
+                        src={src}
+                        alt=""
+                        aria-hidden="true"
+                        loading={i === 0 ? "eager" : "lazy"}
+                      />
+                      <span className="before-after-image-label before-after-image-label-split">After</span>
+                    </div>
+                  </>
+                ) : (
+                  <img
+                    src={src}
+                    alt={"ESv10 Before After case " + (i + 1)}
+                    loading={i === 0 ? "eager" : "lazy"}
+                  />
+                )}
               </div>
               <figcaption className="before-after-case-label">
-                <span className="text-[10px] tracking-[0.28em] text-[#B76E79] font-semibold">CASE {String(i + 1).padStart(2, "0")}</span>
-                <span className="text-[12px] leading-none text-[#8B6F3F] font-semibold">{i + 1} / {beforeAfterCases.length}</span>
+                <span className="before-after-case-index">CASE {String(i + 1).padStart(2, "0")}</span>
+                <span className="before-after-case-count">{i + 1} / {beforeAfterCases.length}</span>
               </figcaption>
             </figure>
           ))}
@@ -2142,153 +3060,199 @@ const BeforeAfterCarousel = () => {
 };
 
 
+const VoiceReviews = () =>
+  <section className="voice-review-section" aria-label="導入サロン様の声" data-reveal>
+    <div className="voice-hybrid-frame">
+      <img
+        className="voice-hybrid-base"
+        src="assets/images/voice-review-generated-base.png"
+        alt=""
+        width="916"
+        height="1717"
+        aria-hidden="true"
+        loading="lazy"
+      />
+      <div className="voice-hybrid-text voice-hybrid-main-title">VOICE</div>
+      <div className="voice-hybrid-text voice-hybrid-subtitle">導入サロン様のお声</div>
+
+      <blockquote className="voice-hybrid-text voice-hybrid-quote voice-hybrid-quote-1">
+        「最後にデバイスを見せた瞬間、<br />
+        その場で<span className="voice-hybrid-em">ホームケア商品を</span><br />
+        <span className="voice-hybrid-em">ご購入</span>いただきました。」
+      </blockquote>
+
+      <blockquote className="voice-hybrid-text voice-hybrid-quote voice-hybrid-quote-2">
+        「施術だけで終わらず、<br />
+        ホームケアまでつなげやすいのが<br />
+        魅力です。無理に売るのではなく、<br />
+        <span className="voice-hybrid-em">必要性を伝えやすくなりました。</span>」
+      </blockquote>
+
+      <blockquote className="voice-hybrid-text voice-hybrid-quote voice-hybrid-quote-3">
+        「韓国の肌管理に興味を持つ<br />
+        お客様が多く、施術後の反応も<br />
+        良いです。“<span className="voice-hybrid-em">日本で受けられる</span><br />
+        <span className="voice-hybrid-em">韓国発の毛穴ケア</span>”として<br />
+        打ち出してから、<br />
+        <span className="voice-hybrid-em">新しいお客様からの</span><br />
+        <span className="voice-hybrid-em">お問い合わせも増えました。</span>」
+      </blockquote>
+    </div>
+  </section>;
+
 // --- Results ---
 const Results = () =>
 <>
-  <div className="px-9 pb-8">
-    <h2 className="font-display text-center text-[46px] leading-[1.05] tracking-tight">
-      見える実感が、<br />サロン体験を変える。
-    </h2>
-  </div>
-  <div className="px-[42px] pb-8">
-    <ResponsiveCopy
-      className="text-center text-[15px] leading-[1.7] text-[#3D2E1F]"
-      desktop={<>毛穴ケアの価値を、言葉だけで伝えるのではなく、<br />施術後にその場で確認できる体験へ。<br />お客様の納得感を高め、サロンへの信頼につなげます。</>}
-      mobile="施術後にその場で確認できるから、納得感と信頼につながります。"
+  <div className="result-award-head">
+    <img
+      className="result-laurel result-laurel-left"
+      src="assets/images/home-care-laurel-gold.png"
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+    />
+    <div className="result-award-copy">
+      <h2 className="font-display text-center text-[46px] leading-[1.05] tracking-tight">
+        <span className="result-title-line">見える実感が、</span><br />
+        <span className="result-title-line">サロン体験を変える。</span>
+      </h2>
+      <ResponsiveCopy
+        className="result-award-subcopy text-center text-[15px] leading-[1.7] text-[#3D2E1F]"
+        desktop={<>毛穴ケアの価値を、言葉だけで伝えるのではなく、<br />施術後にその場で確認できる体験へ。<br />お客様の納得感を高め、サロンへの信頼につなげます。</>}
+        mobile={<>施術後にその場で確認できるから、<br />納得感と信頼につながります。</>}
+      />
+    </div>
+    <img
+      className="result-laurel result-laurel-right"
+      src="assets/images/home-care-laurel-gold.png"
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
     />
   </div>
 
-  {/* TOP — VISIBLE EXTRACTION main card */}
+  {/* TOP — VISIBLE EXTRACTION paired proof videos */}
   <div className="px-[42px] pb-4">
-    <div className="relative overflow-hidden rounded-[16px] border border-[#8B6F3F]/20" style={{ aspectRatio: '16 / 11' }} data-reveal>
-      <video
-        className="absolute inset-0 w-full h-full object-cover"
-        autoPlay muted loop playsInline
-        src="assets/sebum-extraction.mp4"
-      />
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.78) 100%)' }} />
-      <div className="absolute top-3 left-3 bg-[#2A1F15]/85 backdrop-blur-sm text-[#F5EDD8] text-[10px] font-semibold tracking-[0.22em] px-2.5 py-1 rounded">
-        VISIBLE EXTRACTION
+    <section className="visible-extraction-section" aria-label="施術と施術後の確認動画">
+      <div className="visible-extraction-head">
+        <span className="visible-extraction-kicker">VISIBLE EXTRACTION</span>
+        <span className="visible-extraction-note">施術から、目で見える納得へ。</span>
       </div>
-      <div className="absolute bottom-4 left-4 right-4">
-        <div className="font-display text-white text-[28px] leading-[1.15] tracking-tight max-w-[480px]">
-          毛穴の老廃物が、<br />デバイスに残る。
-        </div>
+      <div className="visible-extraction-summary visible-extraction-summary-intro">
+        <p className="visible-extraction-summary-title">毛穴汚れが、<br />目に見える形で残る。</p>
+        <p className="visible-extraction-summary-copy">施術の後に、お客様自身がその場で確認できる体験へ。</p>
       </div>
-    </div>
+      <div className="visible-extraction-grid" data-reveal>
+        <article className="visible-extraction-card">
+          <video autoPlay muted loop playsInline preload="auto" aria-label="ESv10による施術シーン">
+            <source src="assets/esv10-treatment.mp4" type="video/mp4" />
+          </video>
+          <div className="visible-extraction-meta">
+            <span>STEP 01 · TREATMENT</span>
+            <strong>施術の瞬間</strong>
+          </div>
+        </article>
+        <article className="visible-extraction-card visible-extraction-card-proof">
+          <video autoPlay muted loop playsInline preload="auto" aria-label="施術後に確認するシーン">
+            <source src="assets/esv10-visible-proof.mp4" type="video/mp4" />
+          </video>
+          <div className="visible-extraction-proof-badge">AFTER TREATMENT</div>
+          <div className="visible-extraction-meta">
+            <span>STEP 02 · CHECK</span>
+            <strong>施術後の確認</strong>
+          </div>
+        </article>
+      </div>
+    </section>
   </div>
+
+  <TechnicalDocumentArchive />
 
   <BeforeAfterCarousel />
 
-  <div className="px-[42px] pb-6 space-y-4">
-    {[
-      {
-        desktop: "最後にデバイスを見せた瞬間、その場でホームケア商品をご購入いただきました。",
-        mobile: <>最後にデバイスを見せた瞬間、<br />その場でホームケア商品をご購入いただきました。</>
-      },
-      {
-        desktop: "施術だけで終わらず、ホームケアまでつなげやすいのが魅力です。無理に売るのではなく、必要性を伝えやすくなりました。",
-        mobile: <>施術だけで終わらず、ホームケアまでつなげやすいのが魅力です。<br />無理に売るのではなく、必要性を伝えやすくなりました。</>
-      },
-      {
-        desktop: "韓国の肌管理に興味を持つお客様が多く、施術後の反応も良いです。“日本で受けられる韓国発の毛穴ケア”として打ち出してから、新しいお客様からのお問い合わせも増えました。",
-        mobile: <>韓国の肌管理に興味を持つお客様が多く、施術後の反応も良いです。<br />“日本で受けられる韓国発の毛穴ケア”として打ち出してから、新しいお客様からのお問い合わせも増えました。</>
-      }
-    ].map((quote, i) => (
-      <div key={i} className="testimonial-card-mobile bg-[#EFE5CC] rounded-[12px] border-l-2 border-[#B76E79] px-6 py-5">
-        <p className="font-display text-[20px] leading-[1.4] text-[#2A1F15] mb-2 desktop-copy">「{quote.desktop}」</p>
-        <p className="testimonial-quote-mobile font-display text-[20px] leading-[1.4] text-[#2A1F15] mb-2 mobile-only">「{quote.mobile}」</p>
-        <div className="text-[12px] tracking-[0.18em] text-[#5C4A3A]">— 導入サロン様</div>
-      </div>
-    ))}
-  </div>
+  <VoiceReviews />
 
 </>;
 
 
-// --- Stats Banner ---
-const Stats = () =>
-<div className="px-[42px] pb-12">
-  <div className="bg-[#2A1F15] rounded-[14px] px-8 py-10 text-center" data-reveal>
-    <div className="text-[11px] tracking-[0.32em] text-[#B76E79] font-semibold mb-6">BY THE NUMBERS</div>
-    <div className="grid grid-cols-3 gap-3">
-      <div>
-        <div className="font-display text-[36px] text-[#F5EDD8] leading-none">30<span className="text-[22px] text-[#B8985A]">+</span></div>
-        <div className="text-[11px] text-[#B8985A]/90 mt-1.5">サロン</div>
-        <div className="text-[10px] tracking-[0.14em] text-[#B8985A]/70 mt-3 leading-[1.5]">日本国内導入サロン<br/>(継続拡大中)</div>
-      </div>
-      <div className="border-x border-[#B8985A]/20 px-2">
-        <div className="font-display text-[36px] text-[#F5EDD8] leading-none">500<span className="text-[22px] text-[#B8985A]">+</span></div>
-        <div className="text-[11px] text-[#B8985A]/90 mt-1.5">サロン</div>
-        <div className="text-[10px] tracking-[0.14em] text-[#B8985A]/70 mt-3 leading-[1.5]">韓国エステサロン<br/>導入実績</div>
-      </div>
-      <div>
-        <div className="font-display text-[36px] text-[#F5EDD8] leading-none">8<span className="text-[22px] text-[#B8985A]">種+</span></div>
-        <div className="text-[11px] text-[#B8985A]/90 mt-1.5">&nbsp;</div>
-        <div className="text-[10px] tracking-[0.14em] text-[#B8985A]/70 mt-3 leading-[1.5]">連携化粧品<br/>ラインナップ</div>
-      </div>
+// --- Asia Network Proof ---
+const AsiaNetworkProof = () =>
+<section className="asia-network-proof" aria-labelledby="asia-network-proof-title">
+  <h2 id="asia-network-proof-title" className="asia-network-proof-title">
+    アジアで広がるESV10の導入実績
+  </h2>
+  <figure className="asia-network-proof-visual" data-reveal>
+    <img
+      src="assets/images/esv10-asia-network-esnah.png"
+      alt="日本200+・韓国500+サロンのESV10導入実績と、日本で5社のみの指定代理店の一社であるESNAHの情報を示す地図"
+      loading="lazy"
+      decoding="async"
+      width="941"
+      height="1672"
+    />
+    <div className="asia-network-motion" aria-hidden="true">
+      <svg viewBox="0 0 941 1672" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="asia-network-route-gradient" x1="252" y1="1088" x2="777" y2="550" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#B76E79" />
+            <stop offset="0.36" stopColor="#D7B269" />
+            <stop offset="0.64" stopColor="#F1D58F" />
+            <stop offset="1" stopColor="#C98292" />
+          </linearGradient>
+          <linearGradient id="asia-network-route-sheen-gradient" x1="252" y1="1088" x2="777" y2="550" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="var(--asia-network-motion-rose)" />
+            <stop offset="0.28" stopColor="var(--asia-network-motion-gold)" />
+            <stop offset="0.52" stopColor="var(--asia-network-motion-highlight)" />
+            <stop offset="0.76" stopColor="var(--asia-network-motion-gold)" />
+            <stop offset="1" stopColor="var(--asia-network-motion-rose)" />
+          </linearGradient>
+        </defs>
+        <path className="asia-network-route" d="M355 630 C485 525 665 490 777 550" />
+        <path className="asia-network-route" d="M555 550 C640 520 710 520 777 550" />
+        <path className="asia-network-route" d="M777 550 C650 760 440 890 252 965" />
+        <path className="asia-network-route" d="M355 630 C390 760 330 870 252 965" />
+        <path className="asia-network-route" d="M252 965 C300 1015 338 1055 365 1088" />
+        <path className="asia-network-route-sheen asia-network-route-sheen-1" d="M355 630 C485 525 665 490 777 550" />
+        <path className="asia-network-route-sheen asia-network-route-sheen-2" d="M555 550 C640 520 710 520 777 550" />
+        <path className="asia-network-route-sheen asia-network-route-sheen-3" d="M777 550 C650 760 440 890 252 965" />
+        <path className="asia-network-route-sheen asia-network-route-sheen-4" d="M355 630 C390 760 330 870 252 965" />
+        <path className="asia-network-route-sheen asia-network-route-sheen-5" d="M252 965 C300 1015 338 1055 365 1088" />
+        <circle className="asia-network-point-halo asia-network-point-1" cx="355" cy="630" r="27" />
+        <circle className="asia-network-point asia-network-point-1" cx="355" cy="630" r="15" />
+        <circle className="asia-network-point-glint asia-network-point-1" cx="355" cy="630" r="4" />
+        <circle className="asia-network-point-halo asia-network-point-2" cx="555" cy="550" r="27" />
+        <circle className="asia-network-point asia-network-point-2" cx="555" cy="550" r="15" />
+        <circle className="asia-network-point-glint asia-network-point-2" cx="555" cy="550" r="4" />
+        <circle className="asia-network-point-halo asia-network-point-3" cx="777" cy="550" r="27" />
+        <circle className="asia-network-point asia-network-point-3" cx="777" cy="550" r="15" />
+        <circle className="asia-network-point-glint asia-network-point-3" cx="777" cy="550" r="4" />
+        <circle className="asia-network-point-halo asia-network-point-4" cx="252" cy="965" r="27" />
+        <circle className="asia-network-point asia-network-point-4" cx="252" cy="965" r="15" />
+        <circle className="asia-network-point-glint asia-network-point-4" cx="252" cy="965" r="4" />
+        <circle className="asia-network-point-halo asia-network-point-5" cx="365" cy="1088" r="27" />
+        <circle className="asia-network-point asia-network-point-5" cx="365" cy="1088" r="15" />
+        <circle className="asia-network-point-glint asia-network-point-5" cx="365" cy="1088" r="4" />
+      </svg>
     </div>
-  </div>
-</div>;
+  </figure>
+</section>;
 
-
-// --- Business Model (replaces Simulator) ---
-const businessCards = [
-  {
-    tag: "①",
-    title: "施術単価アップ",
-    body: "今あるフェイシャルメニューにESv10を組み合わせ、新しい毛穴ケアメニューとして提案。既存メニューの価値を高め、客単価アップにつなげます。",
-    mobileBody: "今あるメニューに加えて、客単価アップへ。"
-  },
-  {
-    tag: "②",
-    title: "デバイス販売",
-    body: "サロンで体験したESv10を、ご自宅用デバイスとしてお客様に提案。「家でも続けたい」ニーズに応え、販売売上をつくります。",
-    mobileBody: "体験後の「家でも続けたい」を、販売につなげます。"
-  },
-  {
-    tag: "③",
-    title: "消耗品リピート",
-    body: "専用パックや化粧品など、デバイス使用に必要な商材を継続提案。購入後も、使うたびにリピート売上が生まれます。",
-    mobileBody: "専用パック・化粧品で、継続売上をつくります。"
-  }
-];
 
 const BusinessModel = () =>
-<>
-  <div className="px-9 pb-3">
-    <div className="text-center text-[12px] tracking-[0.32em] text-[#8B6F3F] font-semibold mb-4">BUSINESS MODEL</div>
-    <h2 className="font-display text-center text-[36px] leading-[1.15] tracking-tight">
-      施術・デバイス販売・消耗品。<br />1台の導入から、3つの売上へ。
-    </h2>
+<section className="business-model-image-section" aria-label="ESv10 business model" data-reveal>
+  <img
+    className="business-model-image"
+    src="assets/images/business-model-option2-esv10-transparent-bg.png?v=bottom-copy-final2"
+    alt="BUSINESS MODEL。施術・デバイス販売・消耗品。1台の導入から、3つの売上へ。施術単価アップ、デバイス販売、消耗品リピートを通じて、施術で終わらず販売と継続購入までつなげるESv10のビジネスモデル。"
+    width="864"
+    height="1821"
+    loading="lazy"
+  />
+  <div className="business-model-final-copy" aria-hidden="true">
+    <span className="business-model-final-main">施術で終わらず、</span>
+    <span className="business-model-final-sub">販売と継続購入まで。</span>
   </div>
-  <div className="px-[42px] pb-6 pt-3">
-    <ResponsiveCopy
-      className="text-center text-[15px] leading-[1.7] text-[#3D2E1F]"
-      desktop={<>ESv10は、施術メニュー・ホームケア用デバイス販売・専用商材をつなげる導入パッケージです。<br />今あるサロンメニューに加えることで、売上の入口を自然に増やします。</>}
-      mobile="施術・販売・継続購入まで。ESv10は売上の入口を増やすパッケージです。"
-    />
-  </div>
-  <div className="px-[42px] pb-8">
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" data-reveal-stagger>
-      {businessCards.map((c, i) => (
-        <div key={i} className="bg-[#EFE5CC] border border-[#8B6F3F]/15 rounded-[14px] p-5 flex flex-col">
-          <div className="font-display text-[40px] text-[#B76E79] leading-none mb-3">{c.tag}</div>
-          <div className="font-semibold text-[16px] text-[#2A1F15] leading-[1.3] mb-2">{c.title}</div>
-          <p className="text-[12px] leading-[1.65] text-[#5C4A3A] desktop-copy">{c.body}</p>
-          <p className="text-[12px] leading-[1.65] text-[#5C4A3A] mobile-only">{c.mobileBody}</p>
-        </div>
-      ))}
-    </div>
-  </div>
-  <div className="px-[42px] pb-10">
-    <ResponsiveCopy
-      className="text-center text-[14px] leading-[1.7] text-[#3D2E1F]"
-      desktop={<>施術で終わらず、販売と継続購入まで。<br />ESv10は、サロンの売上ポイントを増やすためのパッケージです。</>}
-      mobile="施術だけで終わらない。販売と継続購入までつなげます。"
-    />
-  </div>
-</>;
+</section>;
 
 
 // --- Mid CTA ---
@@ -2344,19 +3308,12 @@ const processSteps = [
   }
 ];
 
-const supportItems = [
-  { num: "01", title: "メニュー構築サポート" },
-  { num: "02", title: "カウンセリング方法共有" },
-  { num: "03", title: "導入後のフォロー対応" },
-  { num: "04", title: "集客・販促アドバイス" }
-];
-
 const DeploymentJourney = () =>
 <>
-  <div className="px-9 pb-6">
-    <div className="text-center text-[12px] tracking-[0.32em] text-[#8B6F3F] font-semibold mb-4">ROADMAP</div>
-    <h2 className="font-display text-center text-[42px] leading-[1.08] tracking-tight">
-      お問い合わせから<br />メニュー導入まで最短○日
+  <div className="px-9 pt-3 pb-8">
+    <div className="w-[128px] h-px bg-[#B8985A]/40 mx-auto mb-7"></div>
+    <h2 className="font-display text-center text-[42px] leading-[1.12] tracking-tight">
+      導入までの流れ
     </h2>
   </div>
   <div className="px-[42px] pb-8">
@@ -2366,11 +3323,6 @@ const DeploymentJourney = () =>
         className="w-full h-[370px] object-cover rounded-[14px] transition-transform duration-700 group-hover:scale-[1.03]"
         src={window.__resources && window.__resources.section5Video} />
     </div>
-  </div>
-  <div className="px-[78px] pb-10">
-    <p className="font-display text-center text-[28px] leading-[1.2] tracking-tight text-[#2A1F15]">
-      導入までの流れ
-    </p>
   </div>
   <div className="px-[42px] pb-12">
     <div className="relative">
@@ -2392,36 +3344,15 @@ const DeploymentJourney = () =>
       </div>
     </div>
   </div>
-  <div className="px-[42px] pb-8">
-    <div className="border-y border-[#B8985A]/25 py-7" data-reveal>
-      <div className="text-center mb-6">
-        <div className="text-[10px] tracking-[0.32em] text-[#B76E79] font-semibold mb-2">SUPPORT</div>
-        <div className="font-display text-[26px] leading-[1.25] text-[#2A1F15]">
-          初めての導入でも安心
-        </div>
-      </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8" data-reveal-stagger>
-        {supportItems.map((item, i) => (
-          <div key={i} className="border-t border-[#8B6F3F]/20 py-4">
-            <div className="text-[10px] tracking-[0.24em] text-[#B8985A] font-semibold mb-1">
-              SUPPORT {item.num}
-            </div>
-            <div className="text-[15px] leading-[1.45] text-[#2A1F15] font-semibold">
-              {item.title}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </div>
 </>;
 
 
 // --- Press Strip ---
 const PressStrip = () =>
 <div className="bg-[#1A1214] py-4 px-6 text-center">
-  <p className="text-[12px] tracking-widest text-[#8B6F3F]">
-    日本全国 30+ サロン導入中  ·  韓国 500+ サロンで実績
+  <p className="text-[12px] tracking-widest leading-[1.7] text-[#8B6F3F]">
+    <span className="desktop-copy">日本全国 200+ サロン導入中  ·  韓国 500+ サロンで実績</span>
+    <span className="mobile-only">日本全国 200+ サロン導入中<br />韓国 500+ サロンで実績</span>
   </p>
 </div>;
 
@@ -2492,56 +3423,46 @@ const FAQ = () => {
 };
 
 
-// --- LimeCTA ---
-const finalHighlights = [
-  { value: "500+", label: "韓国500店舗以上導入" },
-  { value: "7", label: "特許技術7件取得" },
-  { value: "VISIBLE", label: "毛穴汚れが目に見える" },
-  { value: "REAL", label: "その場で変化を実感" }
-];
-
-const LimeCTA = () =>
-<div className="px-14 pb-12">
-  <div className="relative overflow-hidden bg-[#2A1F15] rounded-[14px] px-8 py-12 text-center" data-reveal>
-    <div className="absolute inset-x-8 top-0 h-px bg-[#B8985A]/45"></div>
-    <div className="text-[11px] tracking-[0.34em] text-[#B8985A] font-semibold mb-5">WHY ESV10</div>
-    <h2 className="font-display text-[#F5EDD8] text-[38px] leading-[1.12] tracking-tight mb-8">
-      韓国で選ばれる肌管理を、<br />日本のサロンへ。
+// --- Final Experience CTA ---
+const FinalExperienceCTA = () =>
+<section className="final-experience-cta" aria-labelledby="final-experience-title" data-reveal>
+  <div className="final-experience-cta-inner">
+    <div className="final-experience-video-shell">
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        poster="assets/esv10-final-promo-poster.jpg"
+        aria-label="ESV10 紹介ムービー"
+        tabIndex="-1"
+      >
+        <source src={window.__resources.finalExperienceVideoWebm} type="video/webm" />
+        <source src={window.__resources.finalExperienceVideo} type="video/mp4" />
+        お使いのブラウザは動画の再生に対応していません。
+      </video>
+    </div>
+    <h2 id="final-experience-title" className="final-experience-title">
+      <span className="final-experience-title-line">その「見える実感」を、</span><br />
+      <span className="final-experience-title-line">あなたのサロンにも。</span>
     </h2>
-
-    <div className="final-highlights-grid grid grid-cols-2 border-y border-[#B8985A]/25 mb-8" data-reveal-stagger>
-      {finalHighlights.map((item, i) => (
-        <div key={i} className={
-          "final-highlight-item " +
-          "py-5 px-3 " +
-          (i % 2 === 0 ? "border-r border-[#B8985A]/20 " : "") +
-          (i < 2 ? "border-b border-[#B8985A]/20 " : "")
-        }>
-          <div className="font-display text-[30px] leading-none text-[#F5EDD8] mb-2">
-            {item.value}
-          </div>
-          <div className="text-[11px] leading-[1.45] tracking-[0.08em] text-[#B8985A]">
-            {item.label}
-          </div>
-        </div>
-      ))}
-    </div>
-
     <ResponsiveCopy
-      className="text-[#F5EDD8]/90 text-[14px] leading-[1.8] mb-5"
-      desktop="ESv10は、結果を重視するサロン様に選ばれている韓国発の美容機器です。"
-      mobile="結果を重視するサロン様へ。韓国発の美容機器ESv10。"
+      className="final-experience-copy"
+      desktop="ESV10の体験・導入プランを、無料でご案内します。"
+      mobile={<>ESV10の体験・導入プランを、<br />無料でご案内します。</>}
     />
-    <ResponsiveCopy
-      className="text-[#B8985A] text-[13px] leading-[1.8] mb-8"
-      desktop={<>まずは無料説明会にて、<br />機器の特徴や導入方法をご案内しております。<br />お気軽にご相談ください。</>}
-      mobile="まずは無料説明会で、特徴と導入方法をご案内します。"
-    />
-    <div className="flex justify-center">
-      <PrimaryButton label="無料説明会はこちら" />
-    </div>
+    <a
+      href={CONTACT_URL}
+      onClick={openLineContact}
+      className="final-experience-consultation-button"
+      aria-label="無料相談を予約する"
+    >
+      <span>無料相談を予約する</span>
+      <ArrowRight className="w-8 h-8" strokeWidth={2.4} aria-hidden="true" />
+    </a>
   </div>
-</div>;
+</section>;
 
 
 // --- Footer ---
@@ -2558,7 +3479,8 @@ const Footer = () => {
         </a>
       </div>
       <p className="text-[12px] text-[#5C4A3A] leading-[1.6] pb-8">
-        ESv10はESNAHが日本国内代理店として、<br />正規輸入·販売·運用支援を行っております。
+        <span className="desktop-copy">ESv10は、日本国内でわずか5社のみの指定代理店の一社・<br />ESNAHが、韓国本社と最初にパートナーシップを締結し、<br />正規輸入・販売・運用支援を行っております。</span>
+        <span className="mobile-only">ESv10は、日本国内でわずか5社のみの<br />指定代理店の一社・ESNAHが、韓国本社と<br />最初にパートナーシップを締結し、<br />正規輸入・販売・運用支援を行っております。</span>
       </p>
       <div className="flex justify-center pb-8">
         <div className="h-px w-24 bg-[#8B6F3F]/30"></div>
@@ -2592,21 +3514,20 @@ const App = () =>
     <div className="bg-[#F5EDD8] text-[#2A1F15]">
       <Hero />
       <Intro />
-      <Divider />
       <SolutionOverview />
       <HomeCareLineup />
       <Transform />
       <Features />
       <Divider />
       <Results />
-      <Stats />
+      <AsiaNetworkProof />
       <Divider />
       <BusinessModel />
       <MidCTA />
       <DeploymentJourney />
       <FAQ />
       <Divider />
-      <LimeCTA />
+      <FinalExperienceCTA />
     </div>
     <PressStrip />
     <Footer />
@@ -2620,8 +3541,10 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
   const targets = [];
   document.querySelectorAll('h2, [data-reveal]').forEach(el => targets.push(el));
   document.querySelectorAll('[data-reveal-stagger]').forEach(parent => {
+    const baseDelay = Number(parent.dataset.staggerBase || 0);
+    const stepDelay = Number(parent.dataset.staggerStep || 80);
     Array.from(parent.children).forEach((c, i) => {
-      c.style.transitionDelay = (i * 80) + 'ms';
+      c.style.transitionDelay = (baseDelay + i * stepDelay) + 'ms';
       targets.push(c);
     });
   });
@@ -2634,6 +3557,35 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
   targets.forEach(t => io.observe(t));
+
+  const solutionCards = Array.from(document.querySelectorAll('[data-solution-sequence] > .solution-card-copy'));
+  if (solutionCards.length) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      solutionCards.forEach(card => card.classList.add('is-visible'));
+      return;
+    }
+
+    let sequenceStarted = false;
+    const playSolutionSequence = () => {
+      if (sequenceStarted) return;
+      sequenceStarted = true;
+      solutionCards.forEach((card, index) => {
+        window.setTimeout(() => {
+          card.classList.add('is-visible');
+        }, index * 430);
+      });
+    };
+
+    const solutionSequenceObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          playSolutionSequence();
+          solutionSequenceObserver.disconnect();
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -34% 0px' });
+    solutionSequenceObserver.observe(solutionCards[0]);
+  }
 }));
 </script>
 </body>

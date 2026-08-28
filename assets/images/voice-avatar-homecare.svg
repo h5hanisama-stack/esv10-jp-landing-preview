@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">Salon owner with home care products</title>
+  <desc id="desc">Line illustration of a woman holding a shopping bag and skincare bottle in ESv10 brand colors.</desc>
+  <defs>
+    <linearGradient id="bg" x1="22" y1="18" x2="138" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFDF7"/>
+      <stop offset="0.55" stop-color="#F5EDD8"/>
+      <stop offset="1" stop-color="#F3D6D9"/>
+    </linearGradient>
+    <linearGradient id="rose" x1="42" y1="54" x2="132" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D08B98"/>
+      <stop offset="1" stop-color="#B76E79"/>
+    </linearGradient>
+  </defs>
+  <circle cx="80" cy="80" r="75" fill="url(#bg)"/>
+  <circle cx="80" cy="80" r="72" fill="none" stroke="#B8985A" stroke-opacity=".22" stroke-width="2"/>
+  <path d="M45 126c7-23 20-34 35-34s28 11 35 34" fill="#FFFDF7" stroke="#2A1F15" stroke-width="3" stroke-linecap="round"/>
+  <path d="M52 67c2-22 16-35 34-33 17 2 27 15 26 35" fill="none" stroke="#2A1F15" stroke-width="3" stroke-linecap="round"/>
+  <path d="M54 72c5-17 20-22 34-25 3 9 12 14 24 16" fill="none" stroke="#2A1F15" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="80" cy="75" r="25" fill="#FFFDF7" stroke="#2A1F15" stroke-width="3"/>
+  <path d="M72 78h.2M90 78h.2" stroke="#2A1F15" stroke-width="4" stroke-linecap="round"/>
+  <path d="M75 90c5 4 12 4 17 0" fill="none" stroke="#2A1F15" stroke-width="3" stroke-linecap="round"/>
+  <path d="M50 96h28l5 40H43l7-40Z" fill="#F1D6C2" stroke="#2A1F15" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M57 96c0-11 14-11 14 0" fill="none" stroke="#2A1F15" stroke-width="3" stroke-linecap="round"/>
+  <rect x="103" y="92" width="22" height="43" rx="6" fill="url(#rose)" stroke="#2A1F15" stroke-width="3"/>
+  <path d="M109 87h10v9h-10z" fill="#FFFDF7" stroke="#2A1F15" stroke-width="3"/>
+  <path d="M35 48h12m-6-6v12M122 38h10m-5-5v10" stroke="#B76E79" stroke-width="3" stroke-linecap="round"/>
+</svg>

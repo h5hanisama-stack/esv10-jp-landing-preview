@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">Salon owner with megaphone</title>
+  <desc id="desc">Line illustration of a woman holding a megaphone in ESv10 brand colors.</desc>
+  <defs>
+    <linearGradient id="bg" x1="20" y1="16" x2="140" y2="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFDF7"/>
+      <stop offset="0.55" stop-color="#F5EDD8"/>
+      <stop offset="1" stop-color="#F3D6D9"/>
+    </linearGradient>
+    <linearGradient id="mega" x1="34" y1="93" x2="107" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D08B98"/>
+      <stop offset="1" stop-color="#B76E79"/>
+    </linearGradient>
+  </defs>
+  <circle cx="80" cy="80" r="75" fill="url(#bg)"/>
+  <circle cx="80" cy="80" r="72" fill="none" stroke="#B8985A" stroke-opacity=".22" stroke-width="2"/>
+  <path d="M46 128c8-22 20-33 35-33s27 11 34 33" fill="#FFFDF7" stroke="#2A1F15" stroke-width="3" stroke-linecap="round"/>
+  <path d="M52 69c2-22 16-35 34-34 16 1 27 14 27 34" fill="none" stroke="#2A1F15" stroke-width="3" stroke-linecap="round"/>
+  <path d="M55 70c7-17 22-22 36-24 2 10 10 16 22 20" fill="none" stroke="#2A1F15" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="82" cy="76" r="26" fill="#FFFDF7" stroke="#2A1F15" stroke-width="3"/>
+  <path d="M73 78h.2M91 78h.2" stroke="#2A1F15" stroke-width="4" stroke-linecap="round"/>
+  <path d="M76 91c5 4 12 4 17 0" fill="none" stroke="#2A1F15" stroke-width="3" stroke-linecap="round"/>
+  <path d="M38 104l55-20v43l-55-17v-6Z" fill="url(#mega)" stroke="#2A1F15" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M93 84c14 4 24 13 29 27M99 99c7 2 12 7 15 13" fill="none" stroke="#B8985A" stroke-width="4" stroke-linecap="round"/>
+  <path d="M49 112l9 25" fill="none" stroke="#2A1F15" stroke-width="3" stroke-linecap="round"/>
+  <path d="M35 45h12m-6-6v12M123 39h10m-5-5v10" stroke="#B76E79" stroke-width="3" stroke-linecap="round"/>
+</svg>
